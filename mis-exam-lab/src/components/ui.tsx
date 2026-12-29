@@ -32,7 +32,7 @@ export function Dialog({ title, children, ok, onOk, onClose, danger }: { title: 
 export const Segmented = <T extends string>({ value, options, onChange, label }: { value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void; label: string }) =>
   <div className="seg" role="group" aria-label={label}>{options.map(([v, t]) => <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>{t}</button>)}</div>
 export const Bar = ({ v }: { v: number }) => <div className="bar" aria-hidden="true"><i style={{ width: `${Math.round(Math.min(1, Math.max(0, v)) * 100)}%` }} /></div>
-export const Stars = ({ n }: { n: number }) => <span title="中正資管 MIS 111–115 出現年度數">{n ? `${'★'.repeat(n)} ${n}/5 年` : '補充觀念'}</span>
+export const Stars = ({ n, exam }: { n: number; exam: string }) => <span title={`${exam} 111–115 年中出現的年度數`}>{n ? `${'★'.repeat(n)} ${n}/5 年` : '本考科未考過'}</span>
 
 const framed = (() => { try { return window.self !== window.top } catch { return true } })()
 export const inFrame = framed

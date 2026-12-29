@@ -38,7 +38,7 @@ for (const f of files('content/concepts', '.yaml')) {
     if (c.io.length !== 3) err(`概念 ${c.id} io 需三欄`)
     concepts.push({
       id: c.id, ch, zh: str(c.zh), en: str(c.en), abbr: str(c.abbr), alias: (c.alias ?? []).map(str), pre: c.pre ?? [],
-      topic: c.topic, pri: c.pri, unit: str(c.unit), medHist: (c.hist ?? []).map(str),
+      topic: c.topic, pri: c.pri, unit: str(c.unit), 
       one: str(c.one), why: str(c.why), def: str(c.def),
       flow: c.flow.map((s) => { const [h, d] = pair(s, 'flow'); return { h, d } }), io: c.io.map(str),
       life: str(c.life), biz: str(c.biz), med: str(c.med), cmp: c.cmp,
@@ -64,8 +64,15 @@ const rubricOf = (list, id) => list.map((r) => {
 })
 
 /* ---------- 真題 ---------- */
-let priv = {}
-for (const f of files('content/private', '.yaml')) Object.assign(priv, yaml(`content/private/${f}`))
+// 私有原題依考科分檔（<program>-originals.yaml）；題號只在同一考科內唯一
+const priv = {}
+for (const f of files('content/private', '.yaml')) {
+  const program = f.replace(/-originals\.yaml$/, '')
+  if (!src.programs[program]) err(`content/private/${f} 檔名應為 <考科>-originals.yaml`)
+  priv[program] = yaml(`content/private/${f}`)
+}
+/** 解析提到選項代號（把 D 改成…）或選項互相指涉（以上皆非、甲乙丙）時，必須維持原順序 */
+const fixedOrder = (q, orig) => /(?<![A-Za-z0-9])[A-E](?![A-Za-z0-9])/.test([q.flip, q.k, q.dn, ...q.oe].map(str).join('\n')) || (orig?.o ?? []).some((o) => /^(以上|上述|[甲乙丙丁]{2,})/.test(str(o)))
 const papers = src.papers.map((p) => ({ ...p, url: p.url ?? src.programs[p.program].url }))
 for (const f of files('content/papers', '.yaml')) {
   const program = f.replace(/-(choice|essay)\.yaml$/, '')
@@ -74,22 +81,22 @@ for (const f of files('content/papers', '.yaml')) {
     const paper = papers.find((p) => p.id === `${program}-${year}`)
     const id = `${program}-${q.ref}`
     if (!paper) { err(`${id} 找不到卷別`); continue }
-    const orig = priv[q.ref]
+    const orig = priv[program]?.[q.ref], lang = src.programs[program].lang
     const choice = Array.isArray(q.oe)
     const m = no.match(/^(E?)(\d+)([a-z]?)$/)
     const startPage = Number(String(q.pg).split('–')[0])
     const base = {
       id, kind: 'past', paperId: paper.id, year: Number(year), no: m[1] ? `申論 ${m[2]}${m[3] ? `(${m[3]})` : ''}` : `${m[2]}${m[3] ? `(${m[3]})` : ''}`,
-      page: String(q.pg), pdfPage: startPage + paper.offset, points: choice ? 3 : q.pts, topic: q.t, concepts: q.c, lang: 'en',
-      available: !!orig, summary: str(q.s), stem: orig ? str(orig.q) : null, zh: orig ? str(orig.z) : null,
+      page: String(q.pg), pdfPage: startPage + paper.offset, points: q.pts ?? 3, topic: q.t, concepts: q.c, lang,
+      available: !!orig, summary: str(q.s), stem: orig ? str(orig.q) : null, zh: orig?.z ? str(orig.z) : null,
       disputed: !!q.d, disputeNote: str(q.dn), status: 'ai-verified', answerSource: '參考解答（非官方）',
     }
     if (choice) {
       if (orig && orig.o.length !== q.oe.length) err(`${id} 選項數與原題不符`)
-      const ans = q.a.toLowerCase()
-      if (!optIds.slice(0, q.oe.length).includes(ans)) err(`${id} 答案不在選項內`)
-      questions.push({ ...base, type: 'single', answerIds: [ans], noShuffle: !!q.ns,
-        level: q.d ? 4 : 2, levelWhy: q.d ? '有第二個合理選項，需判斷題源定義' : '需辨識英文關鍵字並排除相近概念',
+      const ans = [...q.a.toLowerCase()]
+      if (ans.some((a) => !optIds.slice(0, q.oe.length).includes(a))) err(`${id} 答案不在選項內`)
+      questions.push({ ...base, type: ans.length > 1 ? 'multiple' : 'single', answerIds: ans, noShuffle: !!q.ns || fixedOrder(q, orig),
+        level: q.d ? 4 : 2, levelWhy: q.d ? '有第二個合理選項，需判斷題源定義' : lang === 'en' ? '需辨識英文關鍵字並排除相近概念' : '需逐項判斷敘述並排除相近概念',
         options: q.oe.map((why, i) => ({ id: optIds[i], text: orig ? str(orig.o[i]) : null, zh: orig && String(why).includes('──') ? str(String(why).split('──')[0]) : null, why: str(why) })),
         flip: str(q.flip), trap: '', key: str(q.k) })
     } else {
@@ -171,12 +178,15 @@ for (const p of papers.filter((x) => x.status === 'verified')) {
   const sum = qs.reduce((a, q) => a + q.points, 0)
   if (qs.length !== p.items) err(`${p.id} 題數 ${qs.length} ≠ ${p.items}`)
   if (sum !== p.total) err(`${p.id} 配分 ${sum} ≠ ${p.total}`)
-  const mc = qs.filter((q) => q.type === 'single').reduce((a, q) => a + q.points, 0)
+  const mc = qs.filter((q) => q.type !== 'essay').reduce((a, q) => a + q.points, 0)
   if (mc !== p.mc) err(`${p.id} 選擇題配分 ${mc} ≠ ${p.mc}`)
 }
-const stat = {}
-for (const q of questions.filter((q) => q.kind === 'past')) { const s = (stat[q.topic] ??= { p: 0, y: new Set(), n: 0 }); s.p += q.points; s.y.add(q.year); s.n++ }
-for (const [t, p] of Object.entries(src.baseline)) if (stat[t]?.p !== p) err(`主題 ${t} 加總 ${stat[t]?.p} 與基線 ${p} 不符`)
+const stats = Object.fromEntries(Object.keys(src.programs).map((program) => {
+  const stat = {}
+  for (const q of questions.filter((q) => q.paperId?.startsWith(`${program}-`))) { const s = (stat[q.topic] ??= { p: 0, y: new Set(), n: 0 }); s.p += q.points; s.y.add(q.year); s.n++ }
+  return [program, stat]
+}))
+for (const [t, p] of Object.entries(src.baseline)) if (stats['ccu-mis'][t]?.p !== p) err(`主題 ${t} 加總 ${stats['ccu-mis'][t]?.p} 與基線 ${p} 不符`)
 const variants = questions.filter((q) => q.kind === 'variant')
 if (variants.length < 200) err(`變化題只有 ${variants.length} 題`)
 for (const c of concepts) {
@@ -200,7 +210,7 @@ if (errors.length) { console.error(`內容驗證失敗（${errors.length}）：\
 const strict = process.argv.includes('--public')
 const outQ = strict ? questions.map((q) => (q.kind === 'past' ? { ...q, available: false, stem: null, zh: null, options: q.options.map((o) => ({ ...o, text: null, zh: null })) } : q)) : questions
 fs.mkdirSync(at('src/data'), { recursive: true })
-fs.writeFileSync(at('src/data/content.json'), JSON.stringify({ concepts, comparisons, questions: outQ, papers, programs: src.programs, topics: src.topics, nsysuRef: src.nsysuRef, references: src.references, plan, labs }))
+fs.writeFileSync(at('src/data/content.json'), JSON.stringify({ concepts, comparisons, questions: outQ, papers, programs: src.programs, topics: src.topics, references: src.references, plan, labs }))
 
 const manifest = papers.map((p) => {
   const g = src.programs[p.program], qs = questions.filter((q) => q.paperId === p.id)
@@ -216,11 +226,12 @@ const past = questions.filter((q) => q.kind === 'past')
 const cov = ['# 內容覆蓋率', '', '> 由 `npm run content` 依實際內容自動產生，請勿手改。', '', '## 考古題原卷', '',
   row('卷別', '科目', '原題數', '已收', '配分', '狀態'), row('---', '---', '---', '---', '---', '---'),
   ...papers.map((p) => { const g = src.programs[p.program], qs = past.filter((q) => q.paperId === p.id); return row(`${g.school.replace('國立', '')} ${g.program} ${p.year}`, g.subject, p.items ?? '未知', qs.length, qs.reduce((a, q) => a + q.points, 0) || '—', p.status === 'verified' ? '已逐頁核對' : `**缺原卷** [官方入口](${p.url})`) }),
-  '', `合計收錄 ${past.length} 個計分小題（選擇 ${past.filter((q) => q.type === 'single').length}、非選 ${past.filter(isOpen).length}），${past.filter((q) => q.disputed).length} 題列為有爭議。所有答案均為非官方參考解答。`,
-  '', '112–115 年 PDF 中的計算機概論與資料結構頁面不在本站範圍，未收錄。', '', '## 主題配分（中正資管 MIS 111–115）', '',
-  row('主題', '分數', '占比', '出現年度', '小題數'), row('---', '---', '---', '---', '---'),
-  ...Object.entries(stat).sort((a, b) => b[1].p - a[1].p).map(([t, s]) => row(src.topics[t], s.p, `${(s.p / 5).toFixed(1)}%`, `${s.y.size}/5`, s.n)),
-  '', '逐題加總與規格提供的基線完全一致，無更正。', '', '## 各章教材與自編題', '',
+  '', `合計收錄 ${past.length} 個計分小題（選擇 ${past.filter((q) => !isOpen(q)).length}、非選 ${past.filter(isOpen).length}），${past.filter((q) => q.disputed).length} 題列為有爭議。所有答案均為非官方參考解答。`,
+  '', '各年 PDF 中的計算機概論、資料結構、醫務管理與其他科目頁面不在本站範圍，未收錄。', '',
+  ...Object.entries(stats).flatMap(([program, stat]) => { const g = src.programs[program], total = Object.values(stat).reduce((a, x) => a + x.p, 0); return [`## 主題配分（${g.school.replace('國立', '')} ${g.program}・${g.subject}）`, '',
+    row('主題', '分數', '占比', '出現年度', '小題數'), row('---', '---', '---', '---', '---'),
+    ...Object.entries(stat).sort((a, b) => b[1].p - a[1].p).map(([t, s]) => row(src.topics[t], s.p, `${((s.p / total) * 100).toFixed(1)}%`, `${s.y.size}/5`, s.n)), ''] }),
+  '中正資管 MIS 的逐題加總與規格提供的基線一致。三個考科分開統計，每題只歸一個主要主題；換一種歸法，占比會改變。', '', '## 各章教材與自編題', '',
   row('章', '知識卡', '附屬名詞', '自編選擇／是非／複選', '自編情境', '自編短答／申論', '自編合計'), row('---', '---', '---', '---', '---', '---', '---'),
   ...plan.chapters.map((c) => { const cs = concepts.filter((x) => x.ch === c.n), v = variants.filter((q) => cmap.get(q.concepts[0]).ch === c.n); return row(`${c.n} ${c.t}`, cs.length, cs.reduce((a, x) => a + x.terms.length, 0), v.filter((q) => !isOpen(q) && q.type !== 'case').length, v.filter((q) => q.type === 'case').length, v.filter(isOpen).length, v.length) }),
   row('**合計**', concepts.length, concepts.reduce((a, x) => a + x.terms.length, 0), variants.filter((q) => !isOpen(q) && q.type !== 'case').length, variants.filter((q) => q.type === 'case').length, variants.filter(isOpen).length, variants.length),

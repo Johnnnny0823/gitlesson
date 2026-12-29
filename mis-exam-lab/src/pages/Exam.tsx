@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { Explain, Options, SourceBadge, StemBlock } from '../components/QuestionCard'
 import { useStart } from '../components/start'
-import { Dialog, Head } from '../components/ui'
-import { byPaper, isOpen, papers, questionLabel, questionMap, topics } from '../lib/content'
+import { Dialog, Head, Segmented } from '../components/ui'
+import { byPaper, isOpen, MODE_PROGRAM, papers, PROGRAM_NAME, PROGRAM_OPTIONS, questionLabel, questionMap, topics } from '../lib/content'
 import { clock } from '../lib/date'
 import { createExam, finish, pause, remaining, resume, scoreExam } from '../lib/exam'
 import { isCorrect } from '../lib/grading'
@@ -11,14 +11,15 @@ import { paperReady, weakSet, weightedSet } from '../lib/pick'
 import { getState, recordAttempt, setState, update, useStore, type ExamState } from '../lib/store'
 
 export function ExamHome() {
-  const log = useStore((s) => s.examLog), nav = useNavigate(), [n, setN] = useState(20), [min, setMin] = useState(25), [pm, setPm] = useState(100), [err, setErr] = useState('')
+  const log = useStore((s) => s.examLog), nav = useNavigate(), [n, setN] = useState(20), [min, setMin] = useState(25), [pm, setPm] = useState(100), [err, setErr] = useState(''), mode = useStore((s) => s.mode), [program, setProgram] = useState<string>(MODE_PROGRAM[mode]), name = PROGRAM_NAME[program]
   const go = (e: ExamState) => { if (!e.ids.length) { setErr('還沒有弱點資料。先做幾題練習或診斷，再回來。'); return } update({ exam: e }); nav('/exam/run') }
-  const own = papers.filter((p) => p.status === 'verified')
+  const own = papers.filter((p) => p.program === program)
   return <div className="wrap stack-lg"><Head title="模擬考">交卷前不顯示答案、翻譯、名詞卡與解析。時間由開始時刻計算，重新整理也不會中斷。</Head>{err && <p className="note warn" role="alert">{err}</p>}
+    <Segmented label="考科" value={program} onChange={setProgram} options={PROGRAM_OPTIONS} />
     <section className="stack"><h2>歷年整卷</h2><p className="muted">照原卷題型與配分。原卷沒有可確認的考試時間，所以時間由你設定；不能暫停。爭議題會出現但不計分。</p><Num l="作答時間（分鐘）" v={pm} f={setPm} max={240} />
-      <ul className="list">{own.map((p) => { const ok = paperReady(p.id), qs = byPaper.get(p.id)!; return <li key={p.id}><div className="line"><span>中正資管 MIS {p.year}<br /><span className="small muted">選擇 {p.mc} 分・非選 {100 - p.mc!} 分・{qs.length} 小題</span></span><button type="button" className="btn sm" disabled={!ok} onClick={() => go(createExam({ title: `中正資管 MIS ${p.year} 整卷`, kind: 'paper', ids: qs.map((q) => q.id), minutes: pm, allowPause: false }))}>{ok ? '開始作答' : '缺原題文字'}</button></div></li> })}</ul><p className="small muted">中正醫資管理學、中山 MIS 的原卷尚未收錄，無法提供整卷模考。</p></section>
+      <ul className="list">{own.map((p) => { const ok = paperReady(p.id), qs = byPaper.get(p.id)!; return <li key={p.id}><div className="line"><span>{name} {p.year}<br /><span className="small muted">選擇 {p.mc} 分・非選 {100 - p.mc!} 分・{qs.length} 小題</span></span><button type="button" className="btn sm" disabled={!ok} onClick={() => go(createExam({ title: `${name} ${p.year} 整卷`, kind: 'paper', ids: qs.map((q) => q.id), minutes: pm, allowPause: false }))}>{ok ? '開始作答' : '缺原題文字'}</button></div></li> })}</ul></section>
     <section className="stack"><h2>自訂練習考</h2><p className="muted">選擇題，每題 1 分，可以暫停。這是自訂編排，不是原卷結構。</p><div className="row"><Num l="題數" v={n} f={setN} max={60} /><Num l="時間（分鐘）" v={min} f={setMin} max={240} /></div>
-      <div className="row"><button type="button" className="btn pri" onClick={() => go(createExam({ title: `歷史權重模考 ${n} 題`, kind: 'weighted', ids: weightedSet(n), minutes: min, allowPause: true }))}>依歷史權重抽題</button><button type="button" className="btn" onClick={() => go(createExam({ title: `弱點模考`, kind: 'weak', ids: weakSet(n, getState()), minutes: min, allowPause: true }))}>只考我的弱點</button></div><p className="small muted">歷史權重依中正資管 MIS 111–115 的主題配分分配題數，不含爭議題。</p></section>
+      <div className="row"><button type="button" className="btn pri" onClick={() => go(createExam({ title: `${name} 權重模考 ${n} 題`, kind: 'weighted', ids: weightedSet(n, program), minutes: min, allowPause: true }))}>依歷史權重抽題</button><button type="button" className="btn" onClick={() => go(createExam({ title: `弱點模考`, kind: 'weak', ids: weakSet(n, getState()), minutes: min, allowPause: true }))}>只考我的弱點</button></div><p className="small muted">歷史權重依{name} 111–115 的主題配分分配題數，只抽這個考科的真題與自編題，不含爭議題。</p></section>
     <section><h2 style={{ marginBottom: 8 }}>過去的模考</h2>{log.length ? <ul className="list">{[...log].reverse().map((e) => { const s = scoreExam(e); return <li key={e.key}><Link className="line" to={`/exam/result/${e.key}`}><span>{e.title}<br /><span className="small muted">{new Date(e.finishedAt!).toLocaleString('zh-TW')}</span></span><b className="num">選擇 {s.got}/{s.full}</b></Link></li> })}</ul> : <p className="empty">還沒有紀錄。第一次建議先做 20 題權重模考。</p>}</section></div>
 }
 const Num = ({ l, v, f, max }: { l: string; v: number; f: (n: number) => void; max: number }) => <label className="field">{l}<input type="number" min={5} max={max} value={v} onChange={(e) => f(Number(e.target.value))} onBlur={() => f(Math.min(max, Math.max(5, Math.round(v) || 5)))} style={{ width: 120 }} /></label>

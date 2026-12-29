@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { QuestionCard } from '../components/QuestionCard'
 import { useStart } from '../components/start'
 import { Head } from '../components/ui'
-import { chapters, conceptMap, isOpen, questionLabel, questionMap, questions, topics } from '../lib/content'
+import { chapters, conceptMap, isOpen, programOf, PROGRAM_NAME, questionLabel, questionMap, questions, topics } from '../lib/content'
 import { isCorrect } from '../lib/grading'
 import { conceptSet, diagnosticSet, reviewSet } from '../lib/pick'
 import { shuffle } from '../lib/shuffle'
@@ -14,12 +14,12 @@ import { Sel } from './Papers'
 export function PracticeHome() {
   const s = useStore((x) => x), start = useStart(), due = dueConcepts(s)
   const [f, setF] = useState({ src: '', ch: '', topic: '', lv: '', type: '', n: '10' }), set = (k: string) => (v: string) => setF({ ...f, [k]: v })
-  const pool = questions.filter((q) => q.available && !isOpen(q) && (!f.src || q.kind === f.src) && (!f.ch || conceptMap.get(q.concepts[0])!.ch === Number(f.ch)) && (!f.topic || q.topic === f.topic) && (!f.lv || q.level === Number(f.lv)) && (!f.type || q.type === f.type))
+  const pool = questions.filter((q) => q.available && !isOpen(q) && (!f.src || q.kind === f.src || programOf(q) === f.src) && (!f.ch || conceptMap.get(q.concepts[0])!.ch === Number(f.ch)) && (!f.topic || q.topic === f.topic) && (!f.lv || q.level === Number(f.lv)) && (!f.type || q.type === f.type))
   const open = s.session && s.session.ids.some((id) => !s.session!.answers[id]?.done)
   return <div className="wrap stack-lg"><Head title="練習模式">一題一個畫面。先答，再看解析；猜對的題目也會留在複習裡。</Head>
     {open && <section className="note"><div className="row between"><span><b>有一組還沒做完：</b>{s.session!.title}（{Object.values(s.session!.answers).filter((a) => a.done).length}/{s.session!.ids.length}）</span><Link className="btn sm pri" to="/practice/run">繼續</Link></div></section>}
     <section className="row"><button type="button" className="btn" disabled={!due.length} onClick={() => start(reviewSet(due, getState()), '今日到期複習', 'review')}>到期複習（{due.length}）</button><Link className="btn" to="/diagnostic">20 題診斷</Link><Link className="btn" to="/papers">照原卷順序練</Link></section>
-    <section className="stack"><h2>自己組一份</h2><div className="row"><Sel l="來源" v={f.src} f={set('src')} o={[['past', '歷年真題'], ['variant', '自編變化題']]} /><Sel l="章節" v={f.ch} f={set('ch')} o={chapters.map((c) => [String(c.n), `${c.n} ${c.t}`])} /><Sel l="主題" v={f.topic} f={set('topic')} o={Object.entries(topics)} /><Sel l="題型" v={f.type} f={set('type')} o={[['single', '單選'], ['case', '情境判斷'], ['multiple', '複選'], ['truefalse', '是非']]} /><Sel l="難度" v={f.lv} f={set('lv')} o={[['1', '1 認識'], ['2', '2 比較'], ['3', '3 應用'], ['4', '4 綜合']]} /><label className="field">題數<select value={f.n} onChange={(e) => set('n')(e.target.value)}>{['5', '10', '20', '40'].map((n) => <option key={n}>{n}</option>)}</select></label></div>
+    <section className="stack"><h2>自己組一份</h2><div className="row"><Sel l="來源" v={f.src} f={set('src')} o={[...Object.entries(PROGRAM_NAME).map(([k, t]): [string, string] => [k, `${t} 真題`]), ['past', '全部真題'], ['variant', '自編變化題']]} /><Sel l="章節" v={f.ch} f={set('ch')} o={chapters.map((c) => [String(c.n), `${c.n} ${c.t}`])} /><Sel l="主題" v={f.topic} f={set('topic')} o={Object.entries(topics)} /><Sel l="題型" v={f.type} f={set('type')} o={[['single', '單選'], ['case', '情境判斷'], ['multiple', '複選'], ['truefalse', '是非']]} /><Sel l="難度" v={f.lv} f={set('lv')} o={[['1', '1 認識'], ['2', '2 比較'], ['3', '3 應用'], ['4', '4 綜合']]} /><label className="field">題數<select value={f.n} onChange={(e) => set('n')(e.target.value)}>{['5', '10', '20', '40'].map((n) => <option key={n}>{n}</option>)}</select></label></div>
       <div className="row"><button type="button" className="btn pri" disabled={!pool.length} onClick={() => start(shuffle(pool.map((q) => q.id)).slice(0, Number(f.n)), '自選練習')}>開始練 {Math.min(pool.length, Number(f.n))} 題</button><span className="muted small" role="status">符合條件 {pool.length} 題</span></div>{!pool.length && <p className="empty">沒有符合的題目，請放寬條件。</p>}</section></div>
 }
 export function Diagnostic() {

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { byPaper, isOpen, past, questionMap, questions, usable, variants } from '../../src/lib/content'
+import { byPaper, isOpen, past, programs, questionMap, questions, usable, variants } from '../../src/lib/content'
 import { addDays } from '../../src/lib/date'
 import { createExam, finish, pause, remaining, resume, scoreExam } from '../../src/lib/exam'
 import { isCorrect } from '../../src/lib/grading'
@@ -58,10 +58,12 @@ describe('模考', () => {
   })
   it('整卷不能暫停，選項維持原順序', () => { const qs = byPaper.get('ccu-mis-115')!, e = createExam({ title: 't', kind: 'paper', ids: qs.map((q) => q.id), minutes: 100, allowPause: false, now: T }); expect(pause(e, T + 1).pausedAt).toBeNull(); for (const q of qs) expect(e.orders[q.id]).toEqual(q.options.map((o) => o.id)) })
   it('115 整卷計分：爭議題剔除，選擇與申論分開', () => { const qs = byPaper.get('ccu-mis-115')!, e = createExam({ title: 't', kind: 'paper', ids: qs.map((q) => q.id), minutes: 100, allowPause: false, now: T }); e.answers = Object.fromEntries(qs.map((q) => [q.id, q.answerIds])); const s = scoreExam(finish(e, T + 1000)), d = qs.filter((q) => q.disputed).length; expect(d).toBe(2); expect(s).toMatchObject({ got: 60 - d * 3, full: 60 - d * 3, excluded: d, essayFull: 40, essaySelf: 0 }) })
-  it('歷史權重題數精確、不重複、不含爭議題', () => { for (const n of [10, 20, 40]) { const w = weightedSet(n); expect(w).toHaveLength(n); expect(new Set(w).size).toBe(n); expect(w.some((id) => questionMap.get(id)!.disputed)).toBe(false) } })
+  it('歷史權重題數精確、不重複、不含爭議題', () => { for (const n of [10, 20, 40, 60]) { for (const p of Object.keys(programs)) { const w = weightedSet(n, p); expect(w).toHaveLength(n); expect(new Set(w).size).toBe(n); for (const id of w) { const q = questionMap.get(id)!; expect(q.disputed).toBe(false); if (q.kind === 'past') expect(q.paperId).toContain(p) } } } })
+  it('中山 113 複選整卷：全對才給分，每題 2 分', () => { const qs = byPaper.get('nsysu-mis-113')!, e = createExam({ title: 't', kind: 'paper', ids: qs.map((q) => q.id), minutes: 100, allowPause: false, now: T }), ok = qs.filter((q) => !isOpen(q) && !q.disputed); e.answers = Object.fromEntries(ok.map((q) => [q.id, q.answerIds])); expect(scoreExam(e)).toMatchObject({ got: ok.length * 2, full: ok.length * 2, essayFull: 80 }); const m = ok.find((q) => q.type === 'multiple')!; e.answers[m.id] = m.answerIds.slice(1); expect(scoreExam(e).got).toBe(ok.length * 2 - 2) })
 })
 describe('計畫', () => {
   it('診斷 20 題涵蓋八章', () => { const d = diagnosticSet(); expect(d).toHaveLength(20); expect(new Set(d).size).toBe(20) })
   it('15 天後衝刺；中正考完轉中山', () => { const s = { ...initial(), planStart: DAY }; expect(todayPlan(s, DAY)).toMatchObject({ phase: 'round1', day: 1 }); expect(todayPlan(s, addDays(DAY, 14)).phase).toBe('round1'); expect(todayPlan(s, addDays(DAY, 15))).toMatchObject({ phase: 'sprint', paperYear: 115 }); expect(todayPlan(s, '2027-01-29').title).toMatch(/中山/) })
+  it('解析提到選項代號時，練習不打散選項', () => { const bad = past.filter((q) => !isOpen(q) && !q.noShuffle && /(?<![A-Za-z0-9])[A-E](?![A-Za-z0-9])/.test([q.flip, q.key, q.disputeNote, ...q.options.map((o) => o.why)].join('\n'))); expect(bad.map((q) => q.id)).toEqual([]); const q = questionMap.get('nsysu-mis-115-24')!; if (usable(q)) for (let i = 0; i < 20; i++) expect(optionOrder(q)).toEqual(['a', 'b', 'c', 'd']) })
   it('公開版沒有原題時，不會抽到不能作答的題', () => { for (const q of past.filter((x) => !usable(x))) expect(q.stem).toBeFalsy(); expect(questions.length).toBe(past.length + variants.length) })
 })

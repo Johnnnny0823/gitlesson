@@ -414,3 +414,116 @@ Q 判斷正誤：依 VRIO，只要資源有價值，公司就一定擁有持續�
 F 若四項條件都符合，較可能形成持續優勢，但仍受環境改變影響。
 T 將「必要」誤作「充分」。
 K V 只是第一關。
+
+# vx-46 | 2 | case | 系統辨識 | system-types,data-warehouse
+Q 連鎖藥局每晚把各店收銀紀錄彙整，隔天早上固定寄給區經理「昨日營收與缺貨摘要」。這份固定摘要最像哪一種系統的產出？
+- TPS || 收銀機逐筆記錄交易才是 TPS，它提供資料來源。
++ MIS || 把基本交易彙整成例行摘要給中階主管，正是 MIS。
+- DSS || DSS 會讓使用者改變假設並模擬結果。
+- ESS || ESS 給高階主管看策略趨勢與外部資訊。
+F 若區經理能調整促銷折扣並試算利潤，就偏向 DSS。
+T 看到收銀資料就選 TPS，忽略題目問的是「固定摘要」。
+K 記一筆是 TPS，固定彙整是 MIS，試算是 DSS。
+# vx-47 | 3 | single | 比較辨識 | system-types,oltp-olap
+Q An executive opens a dashboard that combines company results with competitor news and economic trends to discuss next year's direction. Which system is this?
+Z 高階主管打開儀表板，畫面結合公司成果、競爭者新聞與經濟趨勢，用來討論明年方向。這是哪種系統？
+- TPS | 交易處理系統 | 處理日常交易，不討論長期方向。
+- MIS | 管理資訊系統 | 以內部例行報表為主。
+- Inventory control system | 庫存控制系統 | 只處理庫存作業。
++ ESS | 高階主管支援系統 | 結合內外部資訊、支援策略判斷。
+F 若使用者是中階主管，看的是每月固定報表，改選 MIS。
+T 只看到「dashboard」就當成 MIS；要看使用者與用途。
+K 高階＋外部資訊＋未來方向＝ESS。
+# vx-48 | 3 | case | 五力應用 | five-forces,digital-transformation
+Q 某影印店的主要客戶改用電子簽章與雲端文件，不再需要影印，但附近並沒有新的影印店。這最直接反映哪一力？
+- 新進入者威脅 || 題目說沒有新的同業加入。
+- 供應商議價能力 || 沒有提到紙張或設備供應商。
++ 替代品威脅 || 用不同方式滿足同一個需求，就是替代品。
+- 現有同業競爭 || 壓力不是來自其他影印店。
+F 若隔壁新開一家影印店，就改為新進入者威脅。
+T 把所有競爭壓力都說成同業競爭。
+K 同一需求、不同做法＝替代品。
+# vx-49 | 2 | single | 五力辨識 | five-forces
+Q Three hospitals merge their purchasing and demand lower prices from the same drug distributor. For the distributor, which force has increased?
+Z 三家醫院合併採購，要求同一家藥品經銷商降價。對經銷商而言，哪一力增強了？
+- Threat of new entrants | 新進入者威脅 | 沒有新的經銷商加入。
++ Bargaining power of buyers | 購買者議價能力 | 買方集中、採購量大，議價力提高。
+- Bargaining power of suppliers | 供應商議價能力 | 醫院在這裡是買方，不是經銷商的供應商。
+- Threat of substitutes | 替代品威脅 | 沒有出現替代藥品或做法。
+F 若改從醫院的角度分析，經銷商就是供應商，而供應商議價力下降。
+T 沒有先確認「站在誰的角度」。
+K 先定主角，再分買方和供應方。
+# vx-50 | 3 | case | 階段判斷 | digital-transformation
+Q 診所把紙本預約改成線上預約，系統會自動提醒並更新看診名單，但服務內容與收費方式都沒變。最適合稱為？
+- 數據數位化（digitization） || 它不只把紙本變成檔案，流程也改變了。
++ 流程數位化（digitalization） || 用數位科技改善既有流程，但商業模式不變。
+- 數位轉型（digital transformation） || 還沒有改變價值主張或商業模式。
+- 數位孿生（digital twin） || 沒有對應實體的虛擬模型。
+F 若改以居家監測提供訂閱式健康管理，才接近數位轉型。
+T 有新系統就說是數位轉型。
+K 改資料、改流程、改商業模式，三層要分清。
+# vx-51 | 3 | case | 架構判斷 | data-warehouse,oltp-olap
+Q 行銷部要比較三年來各地區的銷售趨勢，但直接查詢會讓線上結帳變慢。最合適的做法是？
+- 在結帳資料庫加開更多分析查詢 || 會讓交易系統更慢。
+- 刪除三年前的交易資料 || 會失去分析所需的歷史資料。
++ 定期整理資料到資料倉儲，再用 OLAP 分析 || 分析與交易分開，歷史資料也能保留。
+- 請各地區自行用不同格式整理 || 定義不一致，結果無法比較。
+F 若要處理的是單筆退款，就應回到 OLTP 系統。
+T 以為資料庫只有一種用途。
+K 交易走 OLTP，歷史分析走倉儲與 OLAP。
+# vx-52 | 2 | single | 控制時點 | control-timing,polc
+Q A nurse manager reviews last month's medication errors and changes the training plan. What type of control is this?
+Z 護理長檢討上個月的給藥錯誤，並修改訓練計畫。這是哪種控制？
+- Feedforward control | 事前控制 | 事前控制在活動開始前預防。
+- Concurrent control | 事中控制 | 事中控制在給藥當下監督。
++ Feedback control | 事後控制 | 事情發生後才檢討並修正，正確。
+- Clan control | 文化控制 | 靠共同價值約束，不是檢討紀錄。
+F 若在給藥前以條碼比對病人與藥品，則偏向事前或事中的預防。
+T 看到「修改計畫」就誤認為事前控制；要看資料來自何時。
+K 用過去結果改進未來＝事後控制。
+# vx-53 | 3 | case | 動機與領導 | content-motivation,leadership
+Q 工程師的薪資與工作環境都合理，沒有人抱怨，但大家也提不起勁。依 Herzberg，主管最該先做什麼？
+- 再裝修一次辦公室 || 環境是保健因素，主要防止不滿。
+- 增加打卡次數 || 監督屬保健層面，還可能引起不滿。
++ 給予成就感、責任與成長機會 || 這些是激勵因素，能提高投入。
+- 重新公布公司政策 || 政策屬保健因素。
+F 若員工主要抱怨薪資不公平，就要先處理保健因素。
+T 以為沒有不滿就等於滿意。
+K 保健防不滿，激勵才帶動投入。
+# vx-54 | 2 | single | 理論辨識 | content-motivation
+Q In Maslow's hierarchy, an employee who mainly wants acceptance from teammates is seeking which need?
+Z 在馬斯洛的需求層次中，主要想被隊友接納的員工，追求的是哪種需求？
+- Safety needs | 安全需求 | 指穩定、保障與免於危險。
++ Social needs | 社會需求 | 歸屬、友誼與接納，正確。
+- Esteem needs | 尊重需求 | 指地位、肯定與成就。
+- Self-actualization | 自我實現 | 指發揮潛能。
+F 若他希望得到公開表揚與地位，改為尊重需求。
+T 把「被接納」和「被尊敬」當成同一件事。
+K 接納是社會，肯定是尊重。
+# vx-55 | 3 | case | 決策情境 | decision-making
+Q 主管知道三種方案在景氣好、普通、差時的利潤，也估得出每種景氣的機率。這屬於哪種決策情境？
+- 確定情況 || 確定情況下只有一種已知結果。
++ 風險情況 || 結果與機率都可估計，可算期望值。
+- 不確定情況 || 不確定情況無法合理估計機率。
+- 沒有限制的理性 || 這是對決策者的假設，不是情境分類。
+F 若完全無法估計景氣機率，就變成不確定情況。
+T 未來不一定發生就說成「不確定」；要看機率能否估計。
+K 知道機率＝風險；不知道機率＝不確定。
+# vx-56 | 3 | case | 遠距醫療判斷 | health-context
+Q 某醫院要先挑一種服務試辦遠距醫療。下列哪一種最合適？
++ 病情穩定的慢性病患複診與衛教 || 較少需要觸診，也能減少往返。
+- 剛發生嚴重外傷的急救 || 需要立即實體處置。
+- 需要現場切片的檢查 || 無法透過視訊完成。
+- 身分尚未確認者的處方領藥 || 身分不明，用藥風險高。
+F 若慢性病患突然出現胸痛，就應轉為實體急診。
+T 只看科技做得到什麼，沒有先看臨床風險。
+K 先選穩定、低風險、不需觸診的情境。
+# vx-57 | 3 | multiple | 遠距醫療導入 | health-context,privacy
+Q 醫院導入遠距醫療時，下列哪些是需要優先處理的議題？（複選）
++ 確認病人身分並保護傳輸資料 || 涉及用藥安全與病歷隱私。
++ 訂定何時必須轉為實體看診 || 視訊無法取代所有檢查。
++ 協助不熟悉裝置的高齡病人 || 降低數位落差。
+- 保證視訊診斷永遠不會出錯 || 無法保證，也不是合理目標。
+F 若對象是院內醫師之間的會診，病人操作協助就較不重要，但隱私仍要處理。
+T 只談設備，忽略流程、責任與使用者。
+K 身分隱私、轉診標準、使用者能力三項一起看。

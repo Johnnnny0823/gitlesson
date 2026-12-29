@@ -13,7 +13,7 @@ const option = (p: Page, q: Q, right: boolean) => { const o = q.options.filter((
 test.beforeEach(async ({ page }) => { const e: string[] = []; errors.set(page, e); page.on('pageerror', (x) => e.push(x.message)); page.on('console', (m) => { if (m.type() === 'error') e.push(m.text()) }); await page.goto('/'); await page.evaluate(() => localStorage.setItem('mis-exam-lab-touch', '1')); await page.locator('[role=group][aria-label=考試模式] button').first().click() })
 test.afterEach(async ({ page }) => { expect(errors.get(page)).toEqual([]) })
 
-const ROUTES = ['/', '/map', '/learn', ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [`/learn/${n}`, `/sheets/${n}`]), '/concept/rag-finetuning', '/concept/five-forces', '/papers', '/papers?program=ccu-med', '/practice', '/diagnostic', '/compare', '/glossary', '/essay', `/essay/${data.questions.find((q) => q.paperId === 'ccu-mis-113')!.id}`, '/exam', '/review', '/sheets', '/speed/5', '/settings', '/sources', '/more', '/nope']
+const ROUTES = ['/', '/map', '/learn', ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => [`/learn/${n}`, `/sheets/${n}`]), '/concept/rag-finetuning', '/concept/five-forces', '/papers', '/papers?program=ccu-mis', '/papers?program=nsysu-mis', '/practice', '/diagnostic', '/compare', '/glossary', '/essay', `/essay/${data.questions.find((q) => q.paperId === 'ccu-mis-113')!.id}`, '/exam', '/review', '/sheets', '/speed/5', '/settings', '/sources', '/more', '/nope']
 for (const part of [0, 1, 2]) test(`所有頁面都有內容、不水平溢出（${part + 1}/3）`, async ({ page }) => {
   for (const r of ROUTES.filter((_, i) => i % 3 === part)) { await page.goto(`/#${r}`); await expect(page.locator('main h1').first()).toBeVisible(); const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); expect(o, r).toBeLessThanOrEqual(0); expect((await page.locator('main').innerText()).length, r).toBeGreaterThan(20) }
 })
@@ -37,13 +37,30 @@ test('練習中開名詞抽屜，不丟選擇也不洩漏答案；Esc 關閉並�
   await page.goto('/#/practice/run'); await page.reload(); await option(page, q, true).click(); await page.getByText('看不懂的詞').click(); const chip = page.locator('details .chip').first(); await chip.click()
   const d = page.getByRole('dialog'); await expect(d).toBeVisible(); await expect(d).not.toContainText('正確答案'); await page.keyboard.press('Escape'); await expect(d).toHaveCount(0); await expect(chip).toBeFocused(); await expect(page.locator('.opt input:checked')).toHaveCount(1)
 })
-test('缺卷清楚列出，不拿其他系所題目代替', async ({ page }) => {
-  for (const p of ['ccu-med', 'nsysu-mis']) { await page.goto(`/#/papers?program=${p}`); await expect(page.getByText(/尚未取得原卷：0／5/)).toBeVisible(); await expect(page.locator('main .list a[href^=http]')).toHaveCount(5); await expect(page.getByRole('button', { name: /依序練/ })).toHaveCount(0) }
+test('三個考科各自五年、題數正確、不互相混用', async ({ page }) => {
+  for (const [name, p, n] of [['中正醫資 管理學', 'ccu-med', 109], ['中正資管 MIS', 'ccu-mis', 92], ['中山資管 MIS', 'nsysu-mis', 114]] as const) {
+    await page.goto(`/#/papers?program=${p}`); await expect(page.getByRole('group', { name: '考科' }).getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByLabel('整份卷').getByRole('button')).toHaveCount(5); await expect(page.getByRole('status').first()).toHaveText(`${n} 小題，共 500 分`)
+  }
+})
+test('中山複選真題：少選不算對，全選才對', async ({ page }) => {
+  test.skip(!originals, '公開版沒有原題文字')
+  const q = byId.get('nsysu-mis-114-8')!; await seed(page, { session: { title: 't', ids: [q.id], i: 0, answers: {}, orders: { [q.id]: q.options.map((o) => o.id) }, ctx: 'practice' } }); await page.goto('/#/practice/run'); await page.reload()
+  await expect(page.locator('.opt input[type=checkbox]')).toHaveCount(4); await option(page, q, true).click(); await page.getByRole('button', { name: '提交：我懂' }).click(); await expect(page.getByText('還沒對，看一下差在哪')).toBeVisible(); await expect(page.locator('.opt.right')).toHaveCount(2)
+})
+test('考古題：連續改兩個篩選，前一個不會遺失', async ({ page }) => {
+  await page.goto('/#/papers?program=ccu-med'); await expect(page.getByRole('button', { name: /^115 年/ })).toBeVisible()
+  await page.evaluate(() => { // 同一個工作內觸發兩次變更，畫面來不及重繪
+    [...document.querySelectorAll('button')].find((b) => b.textContent!.startsWith('115 年'))!.click()
+    const s = [...document.querySelectorAll('select')].find((x) => [...x.options].some((o) => o.value === 'choice'))!
+    s.value = 'choice'; s.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await expect(page.getByRole('status').first()).toHaveText('20 小題，共 60 分')
 })
 test('考古題：篩選年度與題型', async ({ page }) => {
-  await page.goto('/#/papers'); await page.getByRole('button', { name: /^115 年/ }).click(); await page.getByLabel('題型').selectOption('choice'); await expect(page.getByRole('status').first()).toHaveText('20 小題，共 60 分')
+  await page.goto('/#/papers?program=ccu-med'); await page.getByRole('button', { name: /^115 年/ }).click(); await page.getByLabel('題型').selectOption('choice'); await expect(page.getByRole('status').first()).toHaveText('20 小題，共 60 分')
   test.skip(!originals, '公開版沒有原題文字')
-  await page.getByRole('button', { name: '依序練 20 題選擇' }).click(); await expect(page.locator('.q-stem')).toBeVisible(); await expect(page.getByText('中正資管 MIS 115 選擇題')).toBeVisible()
+  await page.getByRole('button', { name: '依序練 20 題選擇' }).click(); await expect(page.locator('.q-stem')).toBeVisible(); await expect(page.getByText('中正醫資 管理學 115 選擇題')).toBeVisible()
 })
 test('模考：不洩漏、不能離開、重新整理不中斷、交卷才有解析', async ({ page }) => {
   await page.goto('/#/exam'); await page.getByRole('button', { name: '依歷史權重抽題' }).click(); await expect(page.locator('.exam-bar')).toBeVisible()
@@ -80,8 +97,9 @@ test('備份：匯出、清除、匯入；壞檔拒絕；內容不當 HTML 執�
 test('比較專區：選欄位與遮答案', async ({ page }) => {
   await page.goto('/#/compare'); const n = await page.locator('main fieldset input').count(); expect(n).toBeGreaterThanOrEqual(2); await page.getByRole('button', { name: '遮住答案自測' }).click(); const h = page.locator('main table .hidecell').first(); await expect(h).toBeVisible(); await h.click(); await expect(page.getByRole('button', { name: '重新遮住' })).toBeVisible()
 })
-test('模式切換與歷年資料下鑽', async ({ page }) => {
-  await page.locator('.freq').first().click(); await expect(page.locator('.freq + .panel .list li').first()).toBeVisible(); await page.getByRole('button', { name: /中山/ }).first().click(); await expect(page.getByText('原卷收錄 0／5').first()).toBeVisible(); await expect(page.locator('button.freq')).toHaveCount(0); await page.reload(); await expect(page.getByText('原卷收錄 0／5').first()).toBeVisible()
+test('模式切換：各用自己的統計，重新整理後保留', async ({ page }) => {
+  await expect(page.getByText('中正醫資 管理學 原卷 5／5')).toBeVisible(); await expect(page.getByText(/各年占分：111 年 100 分/)).toBeVisible(); await page.locator('.freq').first().click(); await expect(page.locator('.freq + .panel .list li').first()).toContainText('中正醫資')
+  await page.getByRole('button', { name: /中山/ }).first().click(); await expect(page.getByText('中山資管 MIS 原卷 5／5')).toBeVisible(); await expect(page.getByText(/各年占分/)).toHaveCount(0); await page.locator('.freq').first().click(); await expect(page.locator('.freq + .panel .list li').first()).toContainText('中山資管'); await page.reload(); await expect(page.getByText('中山資管 MIS 原卷 5／5')).toBeVisible()
 })
 test('互動練習：長鞭、雲端責任、RAG 拒答、釣魚控制', async ({ page }) => {
   await page.goto('/#/learn/5'); await expect(page.getByText(/工廠看到的變動約是/)).toBeVisible(); await page.getByLabel(/共享 POS/).check(); await expect(page.getByText(/不再層層加碼/)).toBeVisible()

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
-import { conceptMap, conceptQuestions, questionLabel, yearsSeen } from '../lib/content'
+import { conceptMap, conceptQuestions, MODE_NAME, MODE_PROGRAM, questionLabel, yearsSeen } from '../lib/content'
 import { toggleIn, useStore } from '../lib/store'
 import { useDrawer } from './drawer-context'
 import { FlowSteps } from './FlowSteps'
@@ -9,7 +9,7 @@ import { Rich, Stars } from './ui'
 /** 桌面右側／手機底部的名詞抽屜。只列題號，不顯示任何題目的答案。 */
 export function ConceptDrawer() {
   const { current, close } = useDrawer()
-  const favs = useStore((s) => s.favs)
+  const favs = useStore((s) => s.favs), examMode = useStore((s) => s.mode)
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     if (!current) return
@@ -36,7 +36,7 @@ export function ConceptDrawer() {
         <FlowSteps flow={c.flow} />
         <div className="note"><b>30 秒版</b><p>{c.s30}</p></div>
         <div><h3>容易錯在哪</h3>{c.traps.slice(0, 2).map((t) => <div className="trap" key={t.w}><s>{t.w}</s><p><Rich skip={c.id}>{t.r}</Rich></p></div>)}</div>
-        <div><h3>歷年出題</h3><p className="small"><Stars n={yearsSeen(c.id)} /></p>{past.length > 0 && <p className="small muted">{past.map(questionLabel).join('、')}</p>}</div>
+        <div><h3>歷年出題</h3><p className="small"><Stars n={yearsSeen(c.id, MODE_PROGRAM[examMode])} exam={MODE_NAME[examMode]} /></p>{past.length > 0 && <p className="small muted">{past.map(questionLabel).join('、')}</p>}</div>
         <div className="row"><Link className="btn pri" to={`/concept/${c.id}`} onClick={close}>看完整知識卡</Link><button type="button" className="btn" aria-pressed={favs.includes(c.id)} onClick={() => toggleIn('favs', c.id)}>{favs.includes(c.id) ? '已收藏' : '收藏'}</button></div>
       </div>
     </aside>

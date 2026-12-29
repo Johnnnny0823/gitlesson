@@ -1,6 +1,6 @@
 # MIS Exam Lab｜資管研究所速成
 
-離線的繁體中文讀書網站：100 張知識卡、70 組比較表、中正資管甲組 MIS 111–115 真題索引與解析、254 題自編變化題、申論工作室、模擬考、錯題與間隔複習。進度只存在你的瀏覽器。
+離線的繁體中文讀書網站：100 張知識卡、70 組比較表、三個考科 111–115 年共 15 份原卷（315 小題）的真題索引與解析、266 題自編變化題、申論工作室、模擬考、錯題與間隔複習。進度只存在你的瀏覽器。
 
 ## 開始使用
 
@@ -20,7 +20,7 @@ npm run dev        # http://127.0.0.1:5173
 
 這個 GitHub repo 是公開的，所以原卷 PDF 與原題文字都**不會**提交。沒有私有檔時，網站仍可使用全部教材、自編題、真題摘要、頁碼、解析與申論範文，但真題不能直接作答，也不能做歷年整卷。
 
-把私有題文檔放到 `content/private/ccu-mis-originals.yaml`，再執行 `npm run dev` 或 `npm run build`，真題就會出現。`npm run content -- --public` 可以強制產生不含原文的版本。
+把私有題文檔 `ccu-med-originals.yaml`、`ccu-mis-originals.yaml`、`nsysu-mis-originals.yaml` 放到 `content/private/`，再執行 `npm run dev` 或 `npm run build`，真題就會出現。`npm run content -- --public` 可以強制產生不含原文的版本。
 
 **含原題的 `dist/index.html` 只供個人學習，不要上傳到公開網站。**
 
@@ -45,10 +45,10 @@ npm run dev        # http://127.0.0.1:5173
 1. PDF 放進 `sources/` 對應的資料夾（已被 git 忽略）。只取目標科目的頁面。
 2. 在 `content/sources.yaml` 的 `papers` 找到該卷，填入檔名、頁碼、題數，並把 `status` 改為 `verified`。
 3. 仿照 `content/papers/` 的格式，寫定位、摘要、答案、逐選項解析。申論要有評分點，總和等於配分。
-4. 原題文字寫進 `content/private/`。
+4. 原題文字寫進 `content/private/<考科>-originals.yaml`。
 5. 執行 `npm run content`。題號重複、配分不符、選項數不同或概念不存在時會停下來說明原因。
 
-目前的編譯程式只讀 `ccu-mis-*` 三個檔名。第一次加入醫資所或中山的考卷時，要同時在 `scripts/build-content.mjs` 登記新檔名；不要把它們寫進中正資管的檔案。
+檔名開頭要和 `sources.yaml` 的考科代號一致：`ccu-med`（中正醫資 管理學）、`ccu-mis`（中正資管 MIS）、`nsysu-mis`（中山資管 MIS）。三個考科的題目、統計與權重模考各自獨立，不要混放。
 
 ## 備份
 

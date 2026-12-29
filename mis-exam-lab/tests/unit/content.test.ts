@@ -3,24 +3,27 @@ import { byPaper, compareMap, comparisons, conceptMap, concepts, conceptQuestion
 import { entries, searchTerms } from '../../src/lib/search'
 
 describe('卷別、題量與配分', () => {
-  // 111 選54/非46；112、113 全申論；114、115 選60/非40（逐頁看原卷得到）
-  const want: Record<number, [number, number]> = { 111: [54, 18], 112: [0, 0], 113: [0, 0], 114: [60, 20], 115: [60, 20] }
-  for (const y of [111, 112, 113, 114, 115]) it(`中正資管 MIS ${y}`, () => {
-    const qs = byPaper.get(`ccu-mis-${y}`)!, mc = qs.filter((q) => !isOpen(q))
+  // [選擇配分, 選擇題數, 非選小題數]，逐頁看原卷得到
+  const want: Record<string, Record<number, [number, number, number]>> = {
+    'ccu-mis': { 111: [54, 18, 6], 112: [0, 0, 12], 113: [0, 0, 8], 114: [60, 20, 4], 115: [60, 20, 4] },
+    'ccu-med': { 111: [57, 19, 5], 112: [0, 0, 12], 113: [60, 20, 4], 114: [60, 20, 5], 115: [60, 20, 4] },
+    'nsysu-mis': { 111: [0, 0, 16], 112: [0, 0, 12], 113: [20, 10, 8], 114: [20, 10, 8], 115: [100, 50, 0] },
+  }
+  for (const [program, years] of Object.entries(want)) for (const [y, [pts, n, open]] of Object.entries(years)) it(`${program} ${y}`, () => {
+    const qs = byPaper.get(`${program}-${y}`)!, mc = qs.filter((q) => !isOpen(q))
     expect(qs.reduce((a, q) => a + q.points!, 0)).toBe(100)
-    expect(mc.reduce((a, q) => a + q.points!, 0)).toBe(want[y][0])
-    expect(mc.length).toBe(want[y][1])
-    expect(papers.find((p) => p.id === `ccu-mis-${y}`)).toMatchObject({ status: 'verified', program: 'ccu-mis' })
-    expect(programs['ccu-mis']).toMatchObject({ subject: expect.stringMatching(/MIS|資訊/) }); expect(programs['ccu-med'].subject).toBe('管理學')
+    expect([mc.reduce((a, q) => a + q.points!, 0), mc.length, qs.length - mc.length]).toEqual([pts, n, open])
+    expect(papers.find((p) => p.id === `${program}-${y}`)).toMatchObject({ status: 'verified', program, url: expect.stringMatching(/^https:/) })
   })
-  it('題號不重複，主題合計 500 分', () => {
+  it('題號不重複，每個考科主題合計 500 分', () => {
+    expect(programs['ccu-med'].subject).toBe('管理學')
     expect(new Set(past.map((q) => `${q.paperId}/${q.no}`)).size).toBe(past.length)
-    expect(topicStats.reduce((a, t) => a + t.points, 0)).toBe(500)
+    for (const p of Object.keys(programs)) expect(topicStats[p].reduce((a, t) => a + t.points, 0), p).toBe(500)
   })
-  it('缺卷誠實標示，且沒有任何題目掛在缺卷上', () => {
-    const miss = papers.filter((p) => p.status === 'missing')
-    expect(miss.map((p) => p.program).sort()).toEqual([...Array(5).fill('ccu-med'), ...Array(5).fill('nsysu-mis')])
-    for (const p of miss) { expect(byPaper.get(p.id) ?? []).toHaveLength(0); expect(p.url).toMatch(/^https?:/) }
+  it('三個考科的題目與統計不混用', () => { for (const [p, st] of Object.entries(topicStats)) for (const t of st) for (const q of t.items) expect(q.paperId!.startsWith(`${p}-`)).toBe(true) })
+  it('中正原題有翻譯；同題號不同考科的原文不互相覆蓋', () => {
+    const orig = past.filter((q) => q.stem); for (const q of orig) if (q.lang === 'en') expect(q.zh, q.id).toBeTruthy()
+    if (orig.length) expect(new Set(['ccu-mis-115-1', 'ccu-med-115-1', 'nsysu-mis-115-1'].map((id) => questionMap.get(id)!.stem)).size).toBe(3)
   })
   it('自編題不冒充考古題', () => { for (const q of variants) { expect(q.kind).toBe('variant'); expect(q.paperId ?? null).toBeNull(); expect(q.answerSource).not.toMatch(/官方答案/) } })
 })

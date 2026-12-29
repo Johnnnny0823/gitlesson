@@ -1,4 +1,4 @@
-import { byPaper, concepts, conceptQuestions, isOpen, past, questions, topicStats, usable, variants } from './content'
+import { byPaper, concepts, conceptQuestions, isOpen, programOf, questions, topicStats, usable, variants } from './content'
 import { masteryOf } from './mastery'
 import { shuffle } from './shuffle'
 import type { Attempt, State } from './store'
@@ -37,14 +37,18 @@ export function diagnosticSet(rnd?: () => number): string[] {
   })
 }
 
-/** 歷史權重模考：依中正資管 MIS 主題配分按最大餘數法分配題數；爭議題不入選 */
-export function weightedSet(n: number, rnd?: () => number): string[] {
-  const total = topicStats.reduce((a, t) => a + t.points, 0)
-  const q = topicStats.map((t) => ({ t: t.topic, x: (t.points / total) * n }))
+/** 歷史權重模考：依該考科自己的主題配分按最大餘數法分配題數；只抽該考科真題與自編題，爭議題不入選 */
+export function weightedSet(n: number, program: string, rnd?: () => number): string[] {
+  const stats = topicStats[program], total = stats.reduce((a, t) => a + t.points, 0)
+  const q = stats.map((t) => ({ t: t.topic, x: (t.points / total) * n }))
   const take = new Map(q.map((a) => [a.t, Math.floor(a.x)]))
   let left = n - [...take.values()].reduce((a, b) => a + b, 0)
   for (const a of [...q].sort((a, b) => (b.x % 1) - (a.x % 1))) { if (!left--) break; take.set(a.t, take.get(a.t)! + 1) }
-  return shuffle([...take].flatMap(([t, k]) => shuffle(questions.filter((x) => x.topic === t && choice(x) && !x.disputed), rnd).slice(0, k).map((x) => x.id)), rnd)
+  const pool = shuffle(questions.filter((x) => take.has(x.topic) && choice(x) && !x.disputed && (x.kind === 'variant' || programOf(x) === program)), rnd)
+  const picked = [...take].flatMap(([t, k]) => pool.filter((x) => x.topic === t).slice(0, k))
+  // 某主題題數不足時（公開版沒有真題），由同考科其他主題補滿
+  const rest = pool.filter((x) => !picked.includes(x)).slice(0, n - picked.length)
+  return shuffle([...picked, ...rest].map((x) => x.id), rnd)
 }
 export function weakSet(n: number, s: State, rnd?: () => number): string[] {
   const weak = concepts.map((c) => ({ c: c.id, m: masteryOf(c.id, s.attempts) })).filter((x) => x.m.level === 'practice').sort((a, b) => a.m.score! - b.m.score!).map((x) => x.c)
@@ -62,4 +66,3 @@ export function errorBook(attempts: readonly Attempt[]) {
   }
   return [...m.values()]
 }
-export const pastFor = (cid: string) => past.filter((q) => q.concepts.includes(cid))
