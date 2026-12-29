@@ -1,0 +1,242 @@
+# v4-01 | 1 | single | 系統分類 | oltp-olap
+Q Which task is a typical OLTP workload?
+Z 下列哪項是典型的 OLTP 工作？
++ Recording a payment at a checkout counter | 在收銀台記錄一筆付款 | 大量、即時、短交易。
+- Comparing five years of sales by region | 比較五年各區銷售 | 屬多維歷史分析，為 OLAP。
+- Drilling down from year to month | 由年度下鑽到月份 | OLAP 操作。
+- Building a customer cluster model | 建立顧客分群模型 | 屬資料探勘。
+F 若要分析所有付款的趨勢，才改用 OLAP。
+T 看到 sales 就選 OLAP。
+K 寫交易是 OLTP，分析歷史是 OLAP。
+# v4-02 | 2 | single | OLAP 操作 | oltp-olap,bi-analytics
+Q 儀表板由「全台營收」往下看到「各縣市」，再看到「各門市」。這稱為？
+- 上捲 || 是由細到粗彙總。
++ 下鑽 || 由彙總往更細層級查看。
+- 切片 || 固定一個維度的值。
+- 旋轉 || 改變維度的呈現方向。
+F 若固定只看 2026 年，再比較地區與產品，屬切片。
+T 所有篩選都稱下鑽。
+K 粗到細＝drill down。
+# v4-03 | 2 | single | 儲存比較 | data-warehouse
+Q Which statement best distinguishes a data lake from a data warehouse?
+Z 哪項敘述最能區分資料湖與資料倉儲？
+- A lake stores only cleaned tables. | 資料湖只存清理過的表格。 | 較像資料倉儲。
++ A lake can keep raw data, with structure applied when read. | 資料湖可保留原始資料，讀取時再套用結構。 | schema-on-read。
+- A warehouse contains only video files. | 資料倉儲只存影片。 | 倉儲以結構化分析資料為主。
+- They have no differences. | 兩者沒有差別。 | 處理時機與資料形式不同。
+F 若財務要使用已核對的固定報表，資料倉儲更合適。
+T 把 lake 當成容量更大的 warehouse。
+K Lake 先存後定義；warehouse 先整理再載入。
+# v4-04 | 2 | single | 流程辨識 | data-warehouse,data-governance
+Q 三家分院把性別分別記為 M/F、1/2、男/女。載入倉儲前統一代碼，屬於 ETL 的哪一步？
+- Extract || 從來源取出資料。
++ Transform || 清理、標準化與轉換。
+- Load || 寫入目標倉儲。
+- Forecast || 預測，不屬於 ETL。
+F 若先原樣載入平台再轉換，流程稱為 ELT。
+T 以為搬進倉儲就會自動一致。
+K 統一格式＝Transform。
+# v4-05 | 2 | single | 分析層次 | bi-analytics
+Q "What price should we set to maximize profit within our inventory limits?" This is an example of:
+Z 「在庫存限制下，應訂什麼價格以使利潤最大？」這是哪種分析？
+- descriptive analytics | 描述性分析 | 回答發生了什麼。
+- diagnostic analytics | 診斷性分析 | 回答為何發生。
+- predictive analytics | 預測性分析 | 回答可能發生什麼。
++ prescriptive analytics | 指示性分析 | 建議應採取什麼行動。
+F 若只問「下月可能賣多少」，選預測性分析。
+T 看到未來就選預測，忽略「應該怎麼做」。
+K What should we do ＝ prescriptive。
+# v4-06 | 2 | single | 大數據特性 | big-data
+Q 企業同時處理交易表格、客服語音與影像。這主要展現大數據哪個 V？
+- Volume || 指資料量。
++ Variety || 指多種格式與來源。
+- Velocity || 指產生與處理速度。
+- Veracity || 指可信度。
+F 若重點是每秒湧入十萬筆，則是 Velocity。
+T 看到很多資料就一律選 Volume。
+K 種類多＝Variety。
+# v4-07 | 1 | truefalse | 觀念判斷 | big-data,data-governance
+Q 判斷正誤：資料量夠大時，資料品質問題就會自動消失。
+- 正確 || 系統性偏誤不會因量大而消失。
++ 錯誤 || 大量錯誤或偏頗資料可能放大問題。
+F 若誤差為獨立隨機誤差，增加樣本可減少部分影響，但不能處理系統性偏誤。
+T 迷信 more data。
+K 量大不等於可信。
+# v4-08 | 2 | single | 包含關係 | ai-ml-dl,genai-llm
+Q 下列包含關係何者最正確？
+- 深度學習包含所有 AI || 方向相反。
++ AI 包含機器學習，機器學習包含深度學習 || 標準的由廣到狹關係。
+- 專家系統是深度學習的一種 || 專家系統通常以規則為基礎。
+- 機器學習與 AI 完全無關 || 機器學習是 AI 的方法之一。
+F 若談大型語言模型，它是使用深度學習的生成式 AI。
+T 把最新技術當成最大範圍。
+K AI ⊃ ML ⊃ DL。
+# v4-09 | 2 | single | 學習類型 | ml-types
+Q A bank trains a model using past loans labeled "repaid" or "defaulted". This is:
+Z 銀行用已標記「已還款」或「違約」的歷史貸款訓練模型，屬於：
++ supervised classification | 監督式分類 | 有標籤，且輸出為類別。
+- unsupervised clustering | 非監督式分群 | 分群沒有預先標籤。
+- reinforcement learning | 強化式學習 | 依行動與回饋學習。
+- association analysis | 關聯分析 | 找同時出現的項目。
+F 若改預測損失金額，則是監督式迴歸。
+T 把 classification 和 clustering 混在一起。
+K 有答案的類別＝supervised classification。
+# v4-10 | 3 | case | 分群應用 | ml-types,crm
+Q 健身房沒有預先定義會員類型，只想依到訪時間、課程與消費找出自然群體。最合適的是？
+- 分類 || 需要已知類別標籤。
++ 分群 || 沒有標籤，尋找相似群體。
+- 迴歸 || 預測連續數值。
+- 規則式報表 || 只能依人事先指定的規則彙總。
+F 若已有「會續約／不續約」標籤，並想預測新會員，則用分類。
+T 看到「群體」就選 classification。
+K 沒有標籤又要找群＝clustering。
+# v4-11 | 3 | single | 模型評估計算 | ml-types
+Q Among 100 patients, 10 are ill. A test flags 12 people, and 8 of them are ill. What are precision and recall?
+Z 100 名病人中有 10 人患病；檢測標出 12 人，其中 8 人患病。精確率與召回率為何？
+- 80% and 66.7% | 80%、66.7% | 兩者對調。
++ 66.7% and 80% | 66.7%、80% | 精確率 8÷12，召回率 8÷10。
+- 94% and 80% | 94%、80% | 94% 是準確率：(8＋86)÷100。
+- 8% and 12% | 8%、12% | 分母使用錯誤。
+F 若漏掉患者的代價極高，應優先提高召回率。
+T 不看分母：預測為正，或實際為正。
+K Precision 看「抓到的有多少對」，recall 看「該抓的抓到多少」。
+# v4-12 | 3 | case | 過度配適 | ml-types,ai-ml-dl
+Q 模型在訓練資料正確率 99%，新資料只有 62%。最合理的判斷是？
+- 模型一定可以上線 || 新資料表現不足。
++ 可能過度配適，應檢查資料切分、簡化或增加代表性資料 || 記住訓練資料，但泛化能力差。
+- 這代表資料完全沒有雜訊 || 無法由此推得。
+- 應只公布 99% || 會誤導使用者。
+F 若兩者都只有 60%，較可能是配適不足或特徵不足。
+T 只看訓練成績。
+K 訓練高、測試低＝過度配適警訊。
+# v4-13 | 2 | single | 生成式 AI | genai-llm,genai-risk
+Q Why can a large language model produce a confident but false citation?
+Z 大型語言模型為何可能很有自信地產生不存在的引文？
+- It searches a perfect database before every answer. | 它每次先查詢完美資料庫。 | 一般模型未必檢索，也沒有完美資料庫。
++ It generates likely text patterns rather than guaranteeing facts. | 它產生可能的文字樣式，不保證事實。 | 流暢與真實不同。
+- It is unable to produce text. | 它無法產生文字。 | 與功能矛盾。
+- Users always ask for false information. | 使用者總是要求假資訊。 | 並非主要原因。
+F 若接上可靠文件檢索並要求引用，可降低但不能完全消除錯誤。
+T 將語氣自信當成有證據。
+K 幻覺＝流暢但沒有依據。
+# v4-14 | 3 | case | RAG 選擇 | rag-finetuning,genai-llm
+Q 客服 AI 需依每週更新的退貨政策回答，並附上條文來源。首選作法是？
+- 每週重新做大規模預訓練 || 成本高且更新慢。
++ 以 RAG 檢索目前有效的政策，再產生附來源的回答 || 知識可更新，來源可追溯。
+- 只提高模型溫度 || 增加隨機性，無法提供新知識。
+- 完全依靠模型記憶 || 可能過時且無來源。
+F 若問題是輸出語氣與格式長期不穩，可評估微調。
+T 以為企業知識都必須靠 fine-tuning。
+K 知識常變找 RAG，行為風格可想微調。
+# v4-15 | 3 | multiple | RAG 限制 | rag-finetuning,data-governance,genai-risk
+Q 下列哪些情況仍可能使 RAG 答錯？（複選）
++ 檢索到已作廢的文件 || 來源品質會影響答案。
++ 正確文件切割後遺失關鍵條件 || 片段不完整會造成誤解。
+- 只要回答附引用，就保證正確 || 引用可能不支持結論，仍須核對。
++ 使用者沒有權限的文件被納入答案 || 可能造成資料外洩，是權限設計錯誤。
+F 若找不到足夠依據，系統應拒答或轉人工。
+T 把 RAG 當成消除幻覺的保證。
+K RAG 的品質＝資料＋檢索＋生成＋權限。
+# v4-16 | 2 | single | 自動化比較 | ai-agent-rpa
+Q Which task is best suited to traditional RPA?
+Z 哪項工作最適合傳統 RPA？
++ Copying structured invoice fields between two stable systems | 在兩個穩定系統間複製結構化發票欄位 | 規則明確、重複且格式穩定。
+- Deciding how to handle an unusual complaint | 決定如何處理特殊客訴 | 需要判斷與溝通。
+- Planning an open-ended market study | 規劃開放式市場研究 | 目標與步驟不固定。
+- Diagnosing a disease with final authority | 對疾病作最終診斷 | 高風險且需專業責任。
+F 若任務需解讀目標、選工具並調整步驟，可評估 AI 代理。
+T 把所有自動化都稱 AI。
+K 固定規則→RPA。
+# v4-17 | 4 | case | 代理治理 | ai-agent-rpa,genai-risk,aaa-access
+Q 採購 AI 代理能搜尋供應商、比較報價並送出訂單。哪項設計最能控制風險？
+- 給它管理者帳號，避免流程中斷 || 違反最小權限。
++ 限制可用工具與金額，高額訂單須人工核准並保留紀錄 || 權限、人工關卡與可稽核性兼具。
+- 只要求它「不要犯錯」 || 文字要求不能取代控制。
+- 關閉紀錄以保護速度 || 無法追查問題。
+F 若它只能產生建議、不能送單，風險與所需控制會較低。
+T 只關心答案正確，忽略它能採取行動。
+K 能行動的 AI 要控權限與核准。
+# v4-18 | 2 | single | 知識轉換 | km-seci
+Q 資深技師把維修直覺寫成檢查手冊，屬於 SECI 的哪個過程？
+- 社會化 || 內隱到內隱，例如跟著師傅學。
++ 外化 || 內隱經驗轉成外顯文件。
+- 結合 || 外顯到外顯，例如彙整多份文件。
+- 內化 || 外顯到內隱，例如練習後熟練。
+F 若新人依手冊反覆操作而熟練，則是內化。
+T 只背四個英文字，不看起點與終點。
+K 說不出的寫出來＝externalization。
+# v4-19 | 2 | single | 技術選擇 | ai-techniques | 111-4
+Q A delivery company must find a good route among millions of possible sequences. Which technique searches by evolving candidate solutions?
+Z 物流公司需在數百萬種順序中找出好路線。哪種技術以演化候選解的方式搜尋？
+- Expert system | 專家系統 | 依既有規則推論。
++ Genetic algorithm | 基因演算法 | 透過選擇、交配、突變改善解。
+- Clustering | 分群 | 將相似資料分組。
+- OLAP | 線上分析處理 | 多維度彙總分析。
+F 若要由歷史資料預測送達時間，則較適合迴歸或其他監督式學習。
+T 所有 AI 技術都選神經網路。
+K 演化找較佳解＝GA。
+# v4-20 | 3 | single | 決策工具 | ai-techniques,bi-analytics | 114-3
+Q 主管想知道「租金若增加 5%、10%、15%，據點利潤各會怎樣」。最合適的是？
+- GIS || 適合找地理位置，不是檢查輸入變動。
++ 敏感度分析 || 改變假設，觀察結果如何改變。
+- 分群 || 沒有要找群體。
+- 影像辨識 || 與財務模型無關。
+F 若問「哪個地區最接近目標客群」，GIS 較合適。
+T 情境中有據點就選 GIS。
+K 改參數看結果＝sensitivity analysis。
+# v4-21 | 4 | case | 資料治理綜合 | data-governance,ml-types,privacy
+Q 招募模型學習過去錄用紀錄，結果持續偏好同一背景的人。最合理的處置是？
+- 把正確率公布後立即上線 || 正確率可能只是重現過去偏誤。
++ 檢查標籤與群體差異，限制用途並由人複核 || 同時處理資料、模型與決策流程。
+- 刪除姓名後即可保證公平 || 其他欄位仍可能成為代理變數。
+- 增加同一偏誤來源的資料 || 可能強化偏誤。
+F 若模型只用於安排面試時段且不影響錄用，風險較低但仍需檢查。
+T 以為移除敏感欄位就完成公平性。
+K 歷史決策不等於正確標籤。
+# v4-22 | 3 | single | 知識工作 | ai-knowledge-work,sociotechnical
+Q Which manager action best supports AI augmentation rather than blind replacement?
+Z 哪項管理作法最能支持 AI 擴增人力，而非盲目取代？
+- Remove all human review immediately | 立即移除所有人工審查 | 增加錯誤與責任風險。
++ Redesign tasks so AI drafts and trained staff verify high-risk output | 重新設計任務，由 AI 草擬、受訓員工查核高風險輸出 | 人機分工明確。
+- Measure only the number of generated pages | 只衡量產出的頁數 | 可能鼓勵低品質。
+- Hide the tool's limits from staff | 向員工隱瞞工具限制 | 會增加過度依賴。
+F 若任務低風險且可自動驗證，可減少人工審查。
+T 把節省時間等同於工作改善。
+K 任務重設計＋訓練＋查核。
+# v4-23 | 3 | short | 簡答比較 | oltp-olap,data-warehouse
+Q 為何不建議直接在醫院掛號資料庫執行大型五年分析？請說明 OLTP、OLAP 與資料倉儲的關係。
+P 6
+B OLTP 目的；OLAP 目的；倉儲隔離與整合；掛號例子
+R 2｜OLTP 處理即時短交易｜即時/交易
+R 2｜OLAP 分析歷史多維資料｜歷史/多維/彙總
+R 2｜倉儲整合資料並避免影響營運｜倉儲/隔離/效能
+S 掛號 OLTP 需快速處理短交易，大型 OLAP 查詢會消耗資源；應定期將資料整理到倉儲再分析。
+L OLTP 用於掛號、付款等即時交易，重視正確與低延遲；OLAP 用於依時間、科別等維度分析歷史，查詢範圍大。若在掛號資料庫直接掃描五年紀錄，可能拖慢當下掛號。較好的作法是以 ETL 定期清理資料並載入倉儲，再由 OLAP 工具下鑽分析。若需要接近即時的分析，也可使用複本或串流架構，但仍應與關鍵交易隔離。
+# v4-24 | 5 | essay | RAG 治理申論 | rag-finetuning,genai-risk,data-governance,aaa-access
+Q 醫院要建立內部作業規範問答助理。請比較 RAG 與微調，提出建議架構，並說明三項風險控制與評估方式。（20 分）
+P 20
+B 先界定用途；比較兩者；提出 RAG 流程；三風險三控制；指標與人工
+R 5｜正確比較 RAG 與微調｜檢索/更新/權重/風格
+R 5｜描述可執行流程與來源｜索引/檢索/引用/拒答
+R 6｜三項風險各有對應控制｜權限/過期/幻覺/隱私
+R 4｜評估指標與人工機制｜正確率/引用/拒答/人工
+S 規範常更新且需來源，應優先 RAG；依權限檢索有效文件，附引用且無依據時拒答，並控管過期、外洩與幻覺，以專家題組測正確率及拒答率。
+L 助理應限於院內作業規範，不提供診斷。微調改變模型行為，適合固定格式或語氣，但更新知識需再訓練且不易追溯；RAG 在提問時檢索外部文件，較適合常變且需來源的規範，因此作為主要方案。流程為：文件負責人核准版本並標示效期；系統依使用者權限檢索相關段落；模型只依段落回答並列出文件名與版次；依據不足時拒答並轉承辦人。風險一是舊規範，應以版本治理自動排除作廢文件。風險二是越權存取，應在檢索前套用權限，而不是回答後才遮蔽。風險三是幻覺，應要求引用並抽樣檢查引用是否支持答案。評估使用護理、藥局與行政人員建立的測試題，分別計算答案正確率、引用支持率和該拒答時的拒答率；高風險錯誤逐件檢討。先在單一部門試行並保留人工管道，達標後再擴大。結論是 RAG 較合適，但它是降低風險的架構，不是正確性的保證。
+# v4-25 | 4 | short | 知識管理 | km-seci,rag-finetuning,ai-knowledge-work
+Q 公司擔心資深員工退休。請用 SECI 說明三項作法，並指出 AI 能協助與不能取代的部分。
+P 8
+B 師徒；訪談成文件；整理知識庫；新人練習；AI 角色
+R 4｜至少三個 SECI 轉換與作法正確｜社會化/外化/結合/內化
+R 2｜AI 可摘要、分類或檢索｜摘要/檢索/整理
+R 2｜指出信任、情境或實作仍需人｜信任/情境/專家/練習
+S 以師徒進行社會化、訪談成案例進行外化、整合知識庫進行結合，再由新人演練內化；AI 可整理檢索，但不能取代專家願意分享與情境判斷。
+L 首先讓新人與資深員工共同處理案件，以社會化傳遞默會經驗；其次以案例訪談寫成判斷要點，完成外化；再把文件依主題整合成知識庫，進行結合；最後讓新人以模擬案件演練並接受回饋，將知識內化。AI 可協助轉錄、摘要與依問題檢索，但訪談內容仍須專家核對。若員工認為分享會失去價值，或沒有時間教學，工具不會解決問題，因此需配合獎勵與工作時間安排。
+# v4-26 | 4 | short | 商業分析應用 | bi-analytics,big-data,ml-types
+Q 電信公司用模型找出高流失風險客戶。請說明從分析到行動的步驟，並指出為何「風險最高」不一定是「最該挽留」。
+P 8
+B 整合資料；預測；選擇行動；實驗；價值與可挽回性
+R 3｜說明資料、模型與行動流程｜資料/模型/行動
+R 3｜考慮顧客價值與可挽回性｜價值/clv/可挽回/成本
+R 2｜以對照試驗或指標驗證｜對照/留存率/ab
+S 整合合約與客服資料預測流失，再依客戶價值、可挽回性與成本選擇行動；高風險者若已搬離服務區，優惠也無效，應以對照組驗證淨留存。
+L 公司先整合合約、使用量與客服紀錄，以過去流失標籤訓練模型，對現有客戶估計機率；再將名單交給留客流程，處理原因並追蹤。高風險不等於高優先：客戶可能已搬離服務區，或終身價值低於優惠成本。較好的排序是結合流失風險、顧客價值與行動能改變結果的可能。公司應隨機保留對照組，比較有無介入的留存差異與淨利，避免把原本就會留下的人算成模型成效。

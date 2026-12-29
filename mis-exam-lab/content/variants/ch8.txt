@@ -1,0 +1,256 @@
+# v8-01 | 1 | single | POLC 分類 | polc
+Q Comparing actual sales with the target and correcting deviations is which management function?
+Z 比較實際銷售與目標並修正偏差，屬於哪項管理功能？
+- Planning | 規劃 | 設定目標與方法。
+- Organizing | 組織 | 分配工作與資源。
+- Leading | 領導 | 激勵與溝通。
++ Controlling | 控制 | 衡量、比較、修正。
+F 若正在訂定下季銷售目標，則是規劃。
+T 看到主管行動就選領導。
+K 控制＝標準、衡量、比較、修正。
+# v8-02 | 2 | single | 技能層級 | katz-mintzberg
+Q 依 Katz，隨管理階層升高，哪項技能的重要性通常增加最多？
+- 技術技能 || 對基層主管相對更重要。
++ 概念化技能 || 高階需看整體並處理複雜關係。
+- 打字技能 || 不是 Katz 的三大技能。
+- 只需要人際技能 || 人際技能各層都重要，但並非唯一。
+F 若問各階層都相當重要的技能，選人際技能。
+T 將升遷解釋成完全不需要技術。
+K 高階概念、基層技術、人際全程。
+# v8-03 | 2 | single | 管理角色 | katz-mintzberg
+Q A manager decides which project receives extra budget. In Mintzberg's terms, the manager is acting as a:
+Z 主管決定哪個專案得到額外預算。依 Mintzberg，屬於何種角色？
+- figurehead | 名義領袖 | 代表組織出席儀式。
+- monitor | 監控者 | 蒐集資訊。
+- spokesperson | 發言人 | 對外傳遞資訊。
++ resource allocator | 資源分配者 | 決定人力、資金等配置。
+F 若主管與廠商談合約，則是談判者。
+T 只看到「決定」而未分辨四種決策角色。
+K 分預算＝resource allocator。
+# v8-04 | 2 | single | 學派配對 | classical-theory
+Q 透過動作與時間研究找出最佳工作方法，最符合？
++ Taylor 科學管理 || 以科學方法提高個別工作效率。
+- Fayol 行政管理 || 重視整體組織的管理原則。
+- Weber 官僚組織 || 重視規則、層級與正式權威。
+- 霍桑研究 || 強調社會因素與工作者關係。
+F 若題目談 14 項管理原則，答案為 Fayol。
+T 古典學派的人名混淆。
+K Taylor 看工作，Fayol 看管理，Weber 看制度。
+# v8-05 | 2 | single | 學派辨識 | behavioral-systems
+Q 「沒有一種管理方式適合所有情況，應看環境、技術與規模。」這是哪個觀點？
+- 科學管理 || 尋找工作的最佳方法。
+- 官僚理論 || 強調正式規則與層級。
++ 權變理論 || 最佳作法取決於情境。
+- 霍桑效應 || 指受到關注可能改變行為。
+F 若重點是組織各部門互相影響並與環境交換，則是系統觀點。
+T 「系統」和「權變」都談環境。
+K It depends ＝ contingency。
+# v8-06 | 2 | single | 結構比較 | org-structure
+Q An engineer reports to both a functional manager and a project manager. This is a:
+Z 工程師同時向功能主管與專案主管報告。這是：
+- divisional structure | 事業部結構 | 依產品、地區或顧客分組。
+- simple structure | 簡單結構 | 權力通常集中於老闆。
++ matrix structure | 矩陣結構 | 結合兩條報告線。
+- bureaucratic simple structure | 官僚式簡單結構 | 名稱與情境皆不符。
+F 若專案主管只有協調權、沒有正式管理權，矩陣程度較弱。
+T 只看有專案就選 project organization。
+K 兩個老闆＝matrix。
+# v8-07 | 3 | case | 矩陣衝突 | org-structure,teams-ethics
+Q 矩陣組織中，功能主管要求員工做測試，專案主管同時要求他趕開發。最好的第一步是？
+- 要員工自行加班完成兩者 || 將結構問題推給個人。
++ 兩位主管依共同優先順序協商，並明確權責 || 直接處理雙重指揮。
+- 隨機選一項 || 沒有改善決策規則。
+- 立即取消所有專案 || 不符問題規模。
+F 若組織已明定關鍵專案的優先規則，員工可依規則處理並通報。
+T 把結構衝突當成員工能力問題。
+K 矩陣要先定優先權與升級機制。
+# v8-08 | 2 | single | 文化層次 | org-culture
+Q In Schein's model, visible office layout and dress code are:
+Z 在 Schein 模型中，看得見的辦公室配置與服裝規定是：
++ artifacts | 人工製品 | 可觀察但未必容易解讀。
+- espoused values | 宣示價值 | 組織公開主張的理念。
+- basic underlying assumptions | 基本假設 | 視為理所當然的深層信念。
+- hygiene factors | 保健因素 | 屬 Herzberg 理論。
+F 若公司牆上寫「顧客第一」，內容代表宣示價值。
+T 將看得到的現象當成文化核心。
+K 看得到、說出來、沒說卻相信。
+# v8-09 | 2 | single | 動機理論 | content-motivation
+Q 依 Herzberg，改善不合理薪資主要會？
+- 必然使員工高度投入 || 薪資通常被歸為保健因素。
++ 降低不滿，但未必產生高度滿足 || 保健因素與激勵因素不同。
+- 讓所有員工追求權力 || McClelland 才談權力需求。
+- 使需求層級立即消失 || 與理論不符。
+F 若提高工作成就、責任與成長，則屬激勵因素。
+T 把「沒有不滿」等同於「滿足」。
+K 保健防不滿，激勵帶投入。
+# v8-10 | 3 | single | 期望理論 | process-motivation
+Q An employee believes effort will lead to performance, but does not value the offered reward. According to Vroom, motivation will be:
+Z 員工相信努力能帶來績效，但不重視公司提供的獎勵。依 Vroom，動機會如何？
+- high because expectancy alone is enough | 很高，因期望足夠 | 三項因素相乘，單一項不夠。
++ low because valence is low | 很低，因效價低 | 獎勵沒有吸引力。
+- guaranteed by any salary | 任何薪資都能保證 | 忽略個人價值。
+- unrelated to rewards | 與獎勵無關 | 工具性與效價都涉及獎勵。
+F 若改給員工真正重視的彈性工時，效價可能提高。
+T 只記得「努力會成功」。
+K 動機＝期望×工具性×效價。
+# v8-11 | 3 | case | 公平理論 | process-motivation,change-mgmt
+Q 導入新系統後，資深員工負責教學但沒有補償，發現同薪同事工作較少，因此降低投入。最能解釋的是？
+- Maslow 生理需求 || 沒有基本生存問題。
++ 公平理論 || 比較投入與報酬後感到不公平。
+- 科學管理的動作研究 || 沒有工作動作分析。
+- 雙邊網路效應 || 屬平台概念。
+F 若員工不相信學習能改善績效，則較接近期望理論。
+T 看到動機問題就選需求層級。
+K 與他人比較投入產出＝equity。
+# v8-12 | 2 | single | 領導比較 | leadership
+Q 主管以清楚目標換取獎金，達成就給獎、偏離就糾正。這最符合？
+- 轉換型領導 || 重視願景、激勵與改變追隨者。
++ 交易型領導 || 以目標、獎懲與交換管理。
+- 放任型領導 || 主管很少介入。
+- 僕人式領導 || 以服務與發展部屬為優先。
+F 若主管以願景鼓舞並協助員工突破，則偏轉換型。
+T 將「有績效」都視為轉換型。
+K 用獎懲交換＝transactional。
+# v8-13 | 3 | case | 情境領導 | leadership
+Q A new employee is enthusiastic but lacks skills. Under situational leadership, what should the manager emphasize first?
+Z 新進員工有熱忱但缺乏技能。依情境領導，主管應先強調什麼？
+- Delegating with no guidance | 不提供指導並完全授權 | 適合能力與意願都高者。
++ Clear direction and close guidance | 清楚指示與密切指導 | 能力不足時需要高度任務引導。
+- Only social support | 只有情感支持 | 無法補足技能。
+- Ignoring the employee | 忽略員工 | 不利學習。
+F 當員工能力提高但信心不足時，可增加參與與支持。
+T 認為熱忱高就能立即授權。
+K 看能力與意願調整指導與支持。
+# v8-14 | 2 | single | 變革步驟 | change-mgmt
+Q 公司先向員工說明舊系統的風險與改變必要性。這是 Lewin 模型的哪一步？
++ 解凍 || 打破現況並建立改變動機。
+- 變革 || 實際導入新行為與系統。
+- 再凍結 || 以制度與文化穩定新作法。
+- 控制幅度 || 指主管直接部屬數量。
+F 若把新流程納入考核與標準，則是再凍結。
+T 看到「變革計畫」就選第二步。
+K 先鬆動，再改，最後固定。
+# v8-15 | 3 | case | 抗拒處理 | change-mgmt,process-motivation,tam-utaut
+Q 員工抗拒 CRM，原因是輸入資料增加，但績效獎金只看成交數。最對症的措施是？
+- 再播放一次一般產品廣告 || 沒有處理獎酬與工作負擔。
++ 簡化輸入並將資料品質納入合理績效 || 調整工作與誘因，使行為和獎勵一致。
+- 只警告員工必須樂觀 || 沒有消除原因。
+- 關閉所有資料檢查 || 會降低資料價值。
+F 若員工不會操作但認同價值，訓練會是優先措施。
+T 對所有抗拒都用訓練。
+K 先診斷，再選參與、訓練或誘因。
+# v8-16 | 2 | single | 決策偏誤 | decision-making
+Q A manager notices only evidence that supports the preferred vendor. This is:
+Z 主管只注意支持其偏好廠商的證據。這是：
+- anchoring bias | 定錨偏誤 | 過度依賴最初資訊。
++ confirmation bias | 確認偏誤 | 尋找支持既有想法的證據。
+- hindsight bias | 後見之明偏誤 | 結果發生後認為早就知道。
+- escalation of commitment | 承諾升高 | 因已投入而持續錯誤決策。
+F 若主管被第一個報價影響所有判斷，則是定錨。
+T 所有主觀都叫確認偏誤。
+K 只找贊成證據＝confirmation。
+# v8-17 | 2 | single | 決策類型 | decision-making,system-types
+Q 是否進入全新的國際市場，通常屬於？
+- 結構化決策 || 沒有固定、重複的標準答案。
++ 非結構化決策 || 新穎、不確定且需判斷。
+- 純交易處理 || 交易處理只記錄日常事件。
+- 完全隨機決策 || 仍可用資料與判斷分析。
+F 若是依固定點數計算例行補貨，則是結構化。
+T 把「重要」和「結構化」混淆。
+K 新且無固定程序＝unstructured。
+# v8-18 | 2 | single | 控制時機 | control-timing,controls
+Q Checking raw materials before production begins is:
+Z 生產開始前檢查原料，屬於：
++ feedforward control | 事前控制 | 在問題進入流程前預防。
+- concurrent control | 事中控制 | 作業進行時監控。
+- feedback control | 事後控制 | 完成後檢討結果。
+- no control | 沒有控制 | 檢查就是控制活動。
+F 若產品完成後統計退貨率，則是事後控制。
+T 將每一次檢查都視為事後。
+K 投入前、進行中、產出後。
+# v8-19 | 2 | multiple | 平衡計分卡 | control-timing,strategic-alignment
+Q 下列哪些是平衡計分卡的標準構面？（複選）
++ 財務 || 關注股東與財務成果。
++ 顧客 || 關注顧客價值。
++ 內部流程 || 關注關鍵作業表現。
+- 競爭者的員工人數 || 不是四構面；第四項是學習與成長。
+F 若問支持未來能力的構面，答案為學習與成長。
+T 以為平衡是各指標權重都一樣。
+K 財務、顧客、內部流程、學習成長。
+# v8-20 | 2 | single | 衝突處理 | teams-ethics
+Q 兩部門公開需求並找出同時滿足雙方核心目標的方案，屬於？
+- 迴避 || 不處理衝突。
+- 競爭 || 以自身利益為主。
++ 合作 || 高度重視雙方並找整合解。
+- 遷就 || 放棄自身利益配合對方。
+F 若雙方各讓一步，未完全滿足核心需求，則是妥協。
+T 將合作與妥協視為相同。
+K 合作擴大解法；妥協各退一步。
+# v8-21 | 3 | case | 倫理判斷 | teams-ethics,privacy
+Q 主管要求用員工的健康資料預測誰可能離職，理由是能節省成本。最合適的第一步是？
+- 只要模型準確就使用 || 準確不代表正當。
++ 檢查目的、同意、必要性與對員工的影響 || 涉及隱私、公平與權力不對等。
+- 將結果公開以增加透明 || 會侵害隱私。
+- 刪除政策以加快使用 || 增加法律與倫理風險。
+F 若僅使用去識別的整體工時趨勢改善排班，侵入性較低但仍需告知。
+T 用效率取代倫理分析。
+K 能做不等於該做。
+# v8-22 | 3 | single | 醫療情境 | health-context,ios-integration
+Q 兩家醫院要交換檢驗結果，除了網路可連，還要使用一致代碼與意義。這主要是？
+- 市場區隔 || 屬行銷概念。
++ 互通性 || 不只傳送，還要能正確理解與使用。
+- 長尾效應 || 屬利基商品概念。
+- 直接網路效應 || 屬使用者價值概念。
+F 若只有檔案送達但代碼不一致，只達到較低層次的連通。
+T 以為能傳檔就是互通。
+K 傳得到，還要看得懂、用得上。
+# v8-23 | 2 | single | 數位工作 | digital-work | 115-9
+Q An employee works at home three days and in the office two days each week. This is best described as:
+Z 員工每週在家工作三天、進辦公室兩天，最適合稱為：
+- gig work | 零工工作 | 重點是短期任務契約。
++ hybrid remote work | 混合遠距工作 | 結合在家與辦公室。
+- a virtual team | 虛擬團隊 | 需看是否為相互依賴的團隊。
+- outsourcing | 委外 | 重點是由外部供應者執行。
+F 若全年都不進辦公室，則較接近全遠距。
+T 把工作地點、契約與團隊形式混淆。
+K 先問題目分類依據：地點、契約、團隊。
+# v8-24 | 3 | short | 簡答比較 | content-motivation,process-motivation
+Q 比較 Herzberg 雙因子理論與 Vroom 期望理論，並用「員工不願學新系統」舉例。
+P 8
+B 內容型與過程型；兩理論；系統例子；結論
+R 2｜雙因子區分保健與激勵因素｜保健/激勵
+R 2｜期望理論包含期望、工具性、效價｜期望/工具性/效價
+R 2｜用系統學習舉例｜訓練/獎勵/責任
+R 2｜指出內容與過程觀點差異｜內容/過程
+S 雙因子關注什麼造成不滿或激勵；期望理論關注努力、績效、獎勵的判斷過程。員工若不相信學會會改善績效，應補訓練；若工作缺乏成長，則增加責任與成就。
+L Herzberg 屬內容型觀點，把政策、薪資等保健因素與成就、責任等激勵因素分開；改善前者多半降低不滿。Vroom 屬過程型觀點，認為員工會判斷努力能否帶來績效、績效能否換得結果，以及結果是否值得。員工不學系統時，若原因是課程沒有時間或電腦不足，應先改善條件；若不相信努力能學會，應提供示範與練習以提高期望；若學會也沒有重要結果，則應連結員工重視的成長或獎勵。雙因子協助找需求內容，期望理論協助說明選擇過程。
+# v8-25 | 5 | essay | 管理學整合申論 | change-mgmt,process-motivation,leadership,org-culture,control-timing
+Q 某醫院導入跨院區排班系統，護理長擔心失去決定權，員工則怕排班不公平。請以變革管理、動機與控制理論分析問題，提出解決方案。（25 分）
+P 25
+B 辨識兩種抗拒；變革三階段；公平與期望；領導與文化；控制指標；取捨結論
+R 5｜正確辨識權力、不公平或不確定性｜權力/公平/不確定
+R 6｜以變革理論提出步驟｜解凍/變革/再凍結/kotter
+R 5｜以公平或期望理論設計措施｜公平/期望/獎勵/透明
+R 5｜提出事前、事中、事後控制｜事前/事中/事後/指標
+R 4｜例子、限制與結論｜試行/申訴/限制
+S 護理長面臨權力改變，員工面臨程序公平疑慮；先說明需求並共同定規則，再試行、訓練及設申訴，最後以排班公平與缺班指標制度化。
+L 問題不只是系統難用。護理長可能失去資訊與分配權，屬權力和角色改變；員工則無法確定規則是否一致，屬程序與結果公平問題。依 Lewin 模型，解凍階段先公開現有加班差異與跨院支援需求，說明不改變的後果，並讓兩方代表共同訂定規則。變革階段選一個病房試行，系統提出班表草案，護理長負責例外與照護判斷，使角色由手動分配轉為品質管理；同時訓練員工提出偏好與申訴。再凍結階段才把成功規則納入政策和考核，而非以一次公告結束。由公平理論看，應公開夜班、假日與加班分配，且同樣投入的人受到一致對待；由期望理論看，要讓員工相信提出偏好會被處理，並使合作得到其重視的彈性。控制上，事前檢查法定工時與技能組合；事中監控缺班和例外更動；事後比較加班差異、滿意度與病人安全事件。領導者應示範遵循規則，並支持第一線回報，不把抗拒視為不忠誠。限制是公平與臨床緊急需求可能衝突，因此保留有理由、可追溯的例外，而不追求完全自動化。結論是，以參與建立規則、以試行降低風險，再以透明控制維持信任，才能使技術改變成為可持續的組織改變。
+# v8-26 | 4 | short | 組織與遠距綜合 | digital-work,org-culture,control-timing
+Q 主管想以攝影機持續監看遠距員工。請指出一項問題，並用成果控制提出替代作法。
+P 6
+B 隱私信任；工作目標；成果指標；支持
+R 2｜指出隱私、信任或錯誤衡量問題｜隱私/信任/忙碌
+R 2｜設定明確成果與期限｜成果/交付/期限
+R 2｜搭配溝通與支持或公平｜回饋/一對一/支持
+S 持續監看損害隱私與信任，也只衡量是否在座；可約定交付物、品質與期限，每週回饋障礙，再依成果評估。
+L 持續錄影會侵入隱私並傷害信任，且員工坐在鏡頭前不代表有成果。替代作法是主管與員工共同設定交付物、品質標準與期限，例如每週完成案件並達到正確率；以簡短會議處理障礙，定期回饋。對難以量化或協作性工作，也應納入同儕合作，避免只追求數量。安全需要的監控則應告知目的、限制範圍並採侵入性最低的方法。
+# v8-27 | 2 | single | 倫理觀點 | teams-ethics,health-context
+Q Allocating scarce ICU beds to save the greatest number of lives reflects mainly which ethical view?
+Z 分配稀缺加護病床以拯救最多人，主要反映哪種倫理觀點？
++ Utilitarian | 功利觀點 | 追求整體最大利益。
+- Rights | 權利觀點 | 強調個人不可侵犯的基本權利。
+- Personal preference | 個人偏好 | 不是系統性的倫理原則。
+- Cost leadership | 成本領導 | 是競爭策略。
+F 若強調每位病人都享有相同程序保障，則較接近正義或權利觀點。
+T 認為某一種倫理觀點必然正確。
+K 最多人的最大利益＝utilitarian。

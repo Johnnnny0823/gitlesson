@@ -1,0 +1,27 @@
+# 第一輪 15 天；main＝當日教材概念（55 分）、mgmt＝當日傳統管理（20 分）
+chapters:
+  - {n: 1, t: 資訊系統、策略與組織, d: 從 IS/IT 的差別到五力、VRIO、治理與變革, cmp: [cmp-strategy-tools, cmp-generic], f: []}
+  - {n: 2, t: IT 基礎設施、雲端與新興科技, d: 架構、虛擬化、雲端服務與部署、邊緣、物聯網、區塊鏈, cmp: [cmp-cloud-service, cmp-cloud-deploy], f: [損益兩平月數＝自建初始投資÷（雲端月費－自建月費）]}
+  - {n: 3, t: 電子商務與數位商業模式, d: 收入模式、平台、網路效應、長尾與全通路, cmp: [cmp-network-effects, cmp-business-model], f: [轉換率＝成交數÷點擊數, 每筆取得成本＝廣告費÷成交數]}
+  - {n: 4, t: AI、資料分析與知識管理, d: 資料倉儲、BI、機器學習、生成式 AI 與 RAG, cmp: [cmp-ai, cmp-rag], f: [精確率＝真陽性÷預測為陽性, 召回率＝真陽性÷實際為陽性]}
+  - {n: 5, t: 企業系統與供應鏈, d: ERP、CRM、SCM、長鞭效應與導入, cmp: [cmp-enterprise, cmp-push-pull], f: [流失率＝期間流失顧客÷期初顧客]}
+  - {n: 6, t: 資訊安全與風險管理, d: CIA、風險、驗證、控制、SETA 與復原, cmp: [cmp-auth, cmp-net-security], f: [SLE＝資產價值×曝險比例, ALE＝SLE×年發生率]}
+  - {n: 7, t: 系統開發、委外與專案, d: SDLC、敏捷、原型、委外、投資評估與轉換, cmp: [cmp-dev-methods, cmp-conversion], f: [還本期間＝初始投資÷每年淨流入, NPV＝未來淨流入折現總和－初始投資]}
+  - {n: 8, t: 傳統管理學與數位工作, d: POLC、學派、結構、動機、領導、變革與控制, cmp: [cmp-motivation, cmp-control], f: [期望理論動機＝期望×工具性×效價]}
+days:
+  - {t: 策略與組織（上）, ch: 1, main: [is-it-mis, five-forces, generic-strategies, value-chain, rbv-vrio, dynamic-barriers, dikw, system-types, swot], mgmt: [polc]}
+  - {t: 策略與組織（下）, ch: 1, main: [org-change, it-governance, is-roles, econ-behavior, sociotechnical, bpr-bpm, strategic-alignment, digital-transformation, is-success, tam-utaut], mgmt: [katz-mintzberg]}
+  - {t: 雲端與基礎設施, ch: 2, main: [it-infrastructure, cloud-computing, cloud-service-models, cloud-deployment, cloud-economics, virtualization, client-server], mgmt: [classical-theory]}
+  - {t: 架構與新興科技, ch: 2, main: [iot, blockchain, xr-identity, edge-fog, cps-industry4, soa-microservices], mgmt: [behavioral-systems]}
+  - {t: 電商模式, ch: 3, main: [business-model, ec-features, ec-tech, long-tail, ec-types], mgmt: [org-structure]}
+  - {t: 平台與通路, ch: 3, main: [platform, network-effects, omnichannel, sharing-crowd, digital-marketing], mgmt: [org-culture]}
+  - {t: 資料與 AI 基礎, ch: 4, main: [ai-ml-dl, ml-types, ai-techniques, big-data, bi-analytics, oltp-olap, data-warehouse], mgmt: [content-motivation]}
+  - {t: 生成式 AI 與知識, ch: 4, main: [genai-llm, genai-risk, rag-finetuning, ai-knowledge-work, ai-agent-rpa, data-governance, km-seci], mgmt: [process-motivation]}
+  - {t: 企業系統, ch: 5, main: [erp, crm, scm, erp-implementation], mgmt: [leadership]}
+  - {t: 供應鏈與流程, ch: 5, main: [bullwhip, push-pull, ios-integration, agile-process], mgmt: [change-mgmt]}
+  - {t: 資訊安全, ch: 6, main: [cia, threats, aaa-access, crypto, network-security, controls, seta-policy, nist-iso, risk-management, incident-bcp, zero-trust, privacy], mgmt: [control-timing]}
+  - {t: 開發方法, ch: 7, main: [sdlc, waterfall-agile, prototype-spiral, scrum, devops-testing], mgmt: [decision-making]}
+  - {t: 委外與專案, ch: 7, main: [sourcing, feasibility-roi, project-mgmt, conversion], mgmt: [teams-ethics]}
+  - {t: 傳統管理（上）, ch: 8, main: [polc, katz-mintzberg, classical-theory, behavioral-systems, org-structure, org-culture, content-motivation], mgmt: [health-context]}
+  - {t: 傳統管理（下）, ch: 8, main: [process-motivation, leadership, change-mgmt, decision-making, control-timing, teams-ethics, health-context, digital-work], mgmt: [digital-work]}
+sprint: [115, 114, 113, 112, 111]

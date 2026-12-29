@@ -1,0 +1,416 @@
+# vx-01 | 3 | case | 角色配對 | is-roles,is-it-mis
+Q 醫院報到流程混亂：櫃台、護理師與病人各說各話，還不清楚要不要寫系統。最應先由誰釐清問題與流程？
++ 商業分析師 || 先分析業務問題、流程與需求。
+- 程式設計師 || 需求未明時直接寫程式風險高。
+- 資料庫管理員 || 負責資料庫運作，不是主要的流程需求角色。
+- 資安長 || 會參與控制，但不是釐清報到流程的主責。
+F 若流程已確認，要轉成系統規格，則由系統分析師主責。
+T 看到系統就先找工程師。
+K 先懂業務，再談系統。
+# vx-02 | 2 | single | 職務比較 | is-roles,it-governance
+Q Which executive is mainly accountable for capturing and sharing the expertise of employees?
+Z 哪位高階主管主要負責取得並分享員工的專業知識？
+- CIO | 資訊長 | 負責整體 IT 策略與服務。
+- CSO | 安全長 | 負責安全風險與政策。
+- CDO | 資料長 | 負責資料治理與價值。
++ CKO | 知識長 | 負責知識管理與組織學習。
+F 若問資料定義與品質，答案改為 CDO。
+T Knowledge 與 Data 都看成資訊。
+K 專家經驗是 knowledge，資料標準是 data。
+# vx-03 | 3 | case | 治理原型 | it-governance,is-roles,is-it-mis
+Q 各事業單位自行購買客服系統，結果客戶資料不能互通。最能處理根因的作法是？
+- 要資訊人員每週手動合併檔案 || 只處理症狀。
++ 由業務與 IT 共同訂定採購標準及核准權 || 處理決策權與標準缺失。
+- 要求所有人使用同一品牌電腦 || 終端品牌不是資料不通的根因。
+- 取消所有客服工作 || 不合理。
+F 若單位需求差異很大，可允許不同系統，但仍統一資料與介面標準。
+T 只提出技術整合，沒有改決策規則。
+K 重複採購與孤島常是治理問題。
+# vx-04 | 2 | single | 觀念辨識 | is-it-mis,sociotechnical
+Q Which is an information system rather than only information technology?
+Z 下列何者是資訊系統，而不只是資訊科技？
+- A new router in a box | 尚未使用的新路由器 | 單純硬體。
+- A database software license | 資料庫軟體授權 | 單純軟體。
++ A library lending service combining staff, rules, records, and software | 結合人員、規則、紀錄與軟體的借書服務 | 包含人、流程、資料與技術。
+- A fiber-optic cable | 光纖線 | 單純通訊設備。
+F 若只問哪些屬於 IT，其餘三項都可算。
+T 只要有軟體就稱為完整資訊系統。
+K 找得到人、流程、資料，才像 IS。
+# vx-05 | 3 | single | VRIO 判斷 | rbv-vrio,dynamic-barriers
+Q 某項能力有價值且稀少，但競爭者半年內就能複製。依 VRIO，最可能帶來？
+- 競爭劣勢 || 有價值且稀少，至少可暫時領先。
+- 競爭均勢 || 有價值但不稀少才較像均勢。
++ 暫時競爭優勢 || 能被模仿，所以難以持久。
+- 永久競爭優勢 || 沒有任何優勢保證永久。
+F 若它也難模仿，且組織能善用，才可能是持續優勢。
+T 前兩項通過就直接說「持續」。
+K 可模仿→暫時。
+# vx-06 | 4 | case | 資產與能力 | rbv-vrio,generic-strategies | 111-E3
+Q 兩家咖啡店使用相同社群平台與廣告工具，但 A 店能在一天內把留言轉成新品測試。A 店較可能的優勢來源是？
+- 平台帳號本身 || 對手也有相同帳號。
+- 廣告工具的授權 || 對手也能購買。
++ 把回饋轉為產品的跨部門能力 || 這種累積流程較難模仿，並支持差異化。
+- 只要留言數多就必然獲利 || 數量不等於價值。
+F 若 B 店能快速複製同樣流程，優勢就可能只是暫時的。
+T 將可購買的工具當成獨特能力。
+K 資產大家有，會用才是能力。
+# vx-07 | 3 | case | 理論選擇 | econ-behavior,org-structure
+Q 導入儀表板後，總經理能直接看到各店績效，區域主管人數減少，店長也獲得更多決策權。最符合哪項觀察？
+- 組織必然變成矩陣 || 沒有雙重報告關係。
++ 資訊下放與監督成本降低，使組織趨向扁平 || 同時符合行為與代理成本觀點。
+- 資訊科技一定使所有工作消失 || 題目只提到層級改變。
+- 長尾效應使店長更多 || 與利基商品無關。
+F 若店長同時向產品主管與區域主管報告，才是矩陣。
+T 把人數減少直接解讀成自動化取代。
+K 資訊到基層、監督更便宜→層級可減少。
+# vx-08 | 2 | single | 代理理論 | econ-behavior
+Q According to agency theory, an online activity log may let a firm grow with fewer supervisors because it:
+Z 依代理理論，線上活動紀錄可能讓公司以較少主管成長，因為它：
++ lowers the cost of monitoring agents | 降低監督代理人的成本 | 代理理論關注監督與協調。
+- eliminates every conflict of interest | 消除所有利益衝突 | 只能降低，不能完全消除。
+- makes suppliers more powerful | 提高供應商力量 | 屬五力討論。
+- raises the cost of information | 提高資訊成本 | 方向相反。
+F 若紀錄侵犯隱私或只衡量表面活動，監督也可能造成反效果。
+T 將代理理論與交易成本理論混淆。
+K Agency 看內部監督；transaction cost 看市場交易。
+# vx-09 | 3 | single | 交易成本 | econ-behavior,sourcing
+Q 尋找、協商及監督外部設計師的成本，因媒合平台而大幅下降。依交易成本理論，公司較可能？
+- 停止所有外部合作 || 市場交易變便宜，方向相反。
++ 將部分設計工作改向市場採購 || 外部交易成本下降，提高委外可行性。
+- 增加所有部門主管 || 題目沒有提供理由。
+- 必定併購平台 || 並非理論的必然結論。
+F 若工作涉及高度專屬知識與機密，自行執行仍可能較有效。
+T 只比較單價，忽略搜尋、協商與監督。
+K 市場交易成本下降→更容易委外。
+# vx-10 | 3 | case | 變革步驟 | org-change,bpr-bpm,agile-process
+Q 銀行把貸款流程重設為可重組模組，但員工仍依舊表格工作。管理者最應補上的作法是？
+- 再增加更多模組 || 技術設計已有彈性，問題在行為。
++ 重訂角色與考核，讓員工參與並練習新流程 || 流程改變需要人與結構配合。
+- 恢復所有舊步驟 || 放棄改善，未處理原因。
+- 只更改系統顏色 || 與流程使用無關。
+F 若員工願意使用，但模組無法支援法規變動，才應調整流程架構。
+T 認為敏捷流程會自動產生敏捷組織。
+K 流程可重組，人也要能跟著改。
+# vx-11 | 2 | single | 整合架構 | soa-microservices,ios-integration
+Q What role does an API play between a hospital app and a payment service?
+Z API 在醫院 App 與付款服務之間扮演什麼角色？
+- It replaces the need for security | 取代安全需求 | API 仍需驗證與授權。
++ It defines how the two systems request and exchange functions or data | 定義兩系統如何請求與交換功能或資料 | API 是約定介面。
+- It physically delivers medicine | 實際運送藥品 | 與軟體介面無關。
+- It guarantees the service is always free | 保證服務免費 | 與價格無關。
+F 若需要在很多系統間集中轉換與路由訊息，可再考慮整合中介軟體。
+T 把 API 當成一種資料庫。
+K API 是系統之間的約定窗口。
+# vx-12 | 3 | case | 雲端共同責任 | cloud-service-models,cloud-economics,incident-bcp
+Q 公司使用 SaaS 儲存文件，員工誤刪重要資料且超過保留期限。最合理的事前作法是？
+- 假設供應商會永久保存所有版本 || 必須查合約與保留政策。
++ 確認備份與復原責任，必要時另行備份並測試 || SaaS 客戶仍需管理資料需求。
+- 自行修補供應商的作業系統 || 客戶通常沒有此權限與責任。
+- 取消所有存取控制 || 會增加誤刪與外洩。
+F 若使用 IaaS，客戶通常還要管理更多備份與系統設定。
+T SaaS 被誤解為「資料風險全歸廠商」。
+K 雲端服務有備援，不代表能救回你的誤刪。
+# vx-13 | 2 | single | 沉浸技術比較 | xr-identity
+Q A surgeon trains in a fully computer-generated operating room, with the real room blocked from view. This is:
+Z 醫師在完全由電腦產生的手術室訓練，看不到真實房間。這是：
+- augmented reality | 擴增實境 | 仍會看見真實環境。
++ virtual reality | 虛擬實境 | 以虛擬環境取代視野。
+- edge computing | 邊緣運算 | 指運算位置。
+- OCR | 光學文字辨識 | 將影像文字轉成可編輯文字。
+F 若虛擬器官顯示在真實手術台上，則較接近 AR 或 MR。
+T 看到頭戴設備就不再分辨環境。
+K 真實看不到＝VR。
+# vx-14 | 2 | single | 電商類型 | ec-types,business-model
+Q 個人攝影師在網站定價出售照片授權，由企業購買。最符合？
+- B2C || 賣方是個人而非企業。
+- C2C || 買方是企業而非個人。
++ C2B || 個人提供價值給企業。
+- G2C || 沒有政府提供服務。
+F 若攝影師成立公司，並主要賣給其他企業，則可視為 B2B。
+T 看到網站就選 B2C。
+K 由賣方寫到買方：C→B。
+# vx-15 | 2 | single | 範圍判斷 | ai-ml-dl,ai-techniques
+Q A tax program follows thousands of rules written by experts and does not learn from data. It is best described as:
+Z 稅務程式依專家寫下的數千條規則運作，不從資料學習。最適合稱為：
+- deep learning | 深度學習 | 需由多層網路從資料學習。
++ an expert system, which is AI but not machine learning | 專家系統，屬 AI 但不是機器學習 | 規則由人建立。
+- unsupervised learning | 非監督式學習 | 沒有從未標記資料找結構。
+- a data lake | 資料湖 | 是儲存環境。
+F 若系統由過去報稅案例自動調整參數，才可能是機器學習。
+T 認為所有 AI 都會學習。
+K AI 的範圍比 ML 大。
+# vx-16 | 3 | case | 技術選擇 | ai-techniques,ai-ml-dl
+Q 果園想由照片判斷葉片病害，已有大量標記影像。最合適的是？
+- 目標搜尋 || 用於反推達成目標的輸入。
+- 專家系統，且不使用任何影像 || 未利用已有資料。
++ 使用深度學習的電腦視覺分類 || 可由標記影像學習視覺特徵。
+- 樞紐分析表 || 適合彙總表格資料。
+F 若只有十張照片，先擴充資料或採預訓練模型，風險較低。
+T 看到農業或病害就選專家系統。
+K 影像＋標籤＋類別＝電腦視覺分類。
+# vx-17 | 3 | single | 智慧代理人 | ai-techniques,ai-agent-rpa
+Q A program monitors ticket prices and alerts a user when a preferred fare appears. This best illustrates:
+Z 程式監看票價，出現使用者偏好的價格時就通知。這最能說明：
++ an intelligent agent | 智慧代理人 | 代表使用者持續執行特定任務。
+- a genetic algorithm | 基因演算法 | 透過演化搜尋候選解。
+- a data warehouse | 資料倉儲 | 用於整合歷史資料。
+- a physical robot | 實體機器人 | 沒有執行實體動作。
+F 若它可自行規劃、呼叫多種工具並訂票，就是自主程度更高的 AI 代理。
+T 將所有監看功能都歸為預測分析。
+K 替使用者持續做特定任務＝agent。
+# vx-18 | 4 | case | AI 投資判斷 | ai-ml-dl,ai-knowledge-work,ai-techniques
+Q 法律事務所引進 AI 摘要後，處理速度提高，但錯誤也由資深律師花更多時間修正。最適合的成效指標是？
+- 只看產出的摘要數 || 忽略修正成本與品質。
++ 每案總處理時間加上重大錯誤率 || 同時衡量完整流程效率與品質。
+- 模型參數數量 || 不代表業務效益。
+- 使用者開啟工具的次數 || 只代表使用，不代表成果。
+F 若摘要僅供內部搜尋且風險低，可接受的品質門檻可不同。
+T 只看被自動化的那一步。
+K 要量端到端工作，不只量 AI 速度。
+# vx-19 | 3 | case | 知識工作 | ai-knowledge-work,genai-llm
+Q 新人過去靠整理會議紀錄學習業務；現在全由生成式 AI 完成。主管最應注意哪項風險？
+- 會議室面積增加 || 與學習機會無關。
++ 新人失去練習判斷重點的機會 || 例行任務可能同時是培養能力的途徑。
+- 模型必定沒有任何錯誤 || 與事實不符。
+- 公司不再需要保密 || 使用 AI 反而更需管理機密。
+F 若讓新人先自行寫出重點，再與 AI 版本比較，可保留學習。
+T 只計算節省的工時。
+K 自動化任務前，先問它有沒有訓練功能。
+# vx-20 | 3 | multiple | 生成式 AI 控制 | genai-risk,genai-llm,ai-knowledge-work
+Q 員工使用生成式 AI 撰寫客戶建議書，下列哪些控制合理？（複選）
++ 禁止將未授權的客戶機密輸入公開工具 || 降低資料外洩。
++ 重要數字與引文須由員工回查來源 || 降低幻覺造成的錯誤。
+- 由 AI 承擔全部法律責任 || AI 不是責任主體，使用組織仍需負責。
++ 保留版本與核准者紀錄 || 支援追溯與問責。
+F 若使用已核准的企業版，也仍需遵守資料分級與查核規定。
+T 認為購買企業版就不必人工審查。
+K 資料、內容、責任都要有控制。
+# vx-21 | 3 | single | 技術取捨 | rag-finetuning,genai-llm
+Q A company wants a model to follow a stable, distinctive writing style across thousands of examples. Knowledge rarely changes. Which option is most directly relevant?
+Z 公司希望模型依數千個範例維持穩定而獨特的寫作風格，知識很少改變。哪個作法最直接相關？
+- Add more disk space only | 只增加磁碟空間 | 不改變模型行為。
++ Fine-tuning | 微調 | 以範例調整模型的輸出行為。
+- A bullwhip analysis | 長鞭分析 | 屬供應鏈。
+- Port scanning | 連接埠掃描 | 與寫作風格無關。
+F 若答案需引用每天更新的文件，RAG 更直接。
+T 以為 RAG 能解決所有 AI 需求。
+K 穩定行為想 fine-tuning，變動知識想 RAG。
+# vx-22 | 2 | single | 流程辨識 | agile-process,bpr-bpm | 115-12
+Q 保險公司把核保拆成標準模組，遇到新法規時只替換其中一個。這主要展現？
+- 功能孤島 || 孤島會阻礙流程整合。
++ 敏捷流程 || 設計時就讓流程容易重新配置。
+- 完全無流程 || 模組仍有明確流程。
+- 瀑布式開發 || 是系統開發方法。
+F 若流程能依即時風險持續自動調整規則，則更接近動態流程。
+T 把 agile process 與 agile software development 視為相同。
+K 流程模組容易換＝agile process。
+# vx-23 | 2 | single | 攻擊分類 | threats,network-security
+Q Thousands of compromised devices flood a website with requests. The attack mainly aims to damage:
+Z 數千台受控設備向網站送出大量請求。此攻擊主要破壞：
+- confidentiality through phishing | 透過釣魚破壞機密性 | 沒有騙取資訊。
++ availability through a distributed denial of service | 以分散式阻斷服務破壞可用性 | 大量來源使服務無法使用。
+- integrity through a digital signature | 透過數位簽章破壞完整性 | 簽章用於驗證完整性。
+- privacy through data minimization | 透過資料最小化破壞隱私 | 最小化是保護作法。
+F 若只有單一來源造成阻斷，稱為 DoS 而非 DDoS。
+T 看到受控設備就選資料外洩。
+K 很多來源把服務塞滿＝DDoS。
+# vx-24 | 3 | case | 威脅與意識 | threats,seta-policy
+Q 員工在停車場撿到標示「薪資表」的隨身碟並插入公司電腦。最能對症的組合是？
+- 只要求員工薪資保密 || 沒有處理不明媒體風險。
++ 限制外接媒體，並以情境訓練教導通報與上交 || 技術控制與行為訓練互補。
+- 取消所有備份 || 增加事件影響。
+- 將薪資表公開 || 侵害機密性。
+F 若工作必須使用外接媒體，應採受管設備與檢查流程。
+T 將事件只歸責於個人好奇心。
+K 誘餌攻擊同時利用人與技術缺口。
+# vx-25 | 3 | single | 簽章與加密 | crypto,cia
+Q 合約需要證明由甲方簽署且未被修改，但內容可以公開。最直接的方法是？
+- 只以乙方公鑰加密 || 主要提供機密性，不能證明是甲方簽署。
++ 甲方以私鑰建立數位簽章 || 可由甲方公鑰驗證來源與完整性。
+- 將檔名改成 signed || 沒有任何密碼學證明。
+- 只備份兩份 || 提供復原，不證明來源。
+F 若內容也不可公開，再加上以接收者公鑰保護的加密。
+T 看到安全需求就一律選加密。
+K 簽章證明來源與未改；加密負責看不懂。
+# vx-26 | 3 | case | 憑證判讀 | crypto,threats,seta-policy
+Q 使用者說：「網址有鎖頭，所以這家購物網站一定不是詐騙。」最適合的訓練回應是？
+- 正確，憑證保證商家誠實 || 憑證不評估經營者意圖。
++ 不正確，鎖頭表示連線受保護與網域驗證，仍要查證商家 || 詐騙網站也可能取得有效憑證。
+- 不正確，HTTPS 完全沒有用途 || HTTPS 仍保護傳輸。
+- 正確，所有有鎖頭的網站都由政府經營 || 與憑證無關。
+F 若使用者已從官方來源確認網域，HTTPS 可再確認連到該網域。
+T 將「連線安全」與「對方可信」畫上等號。
+K 鎖頭保護路上，不保證終點是好人。
+# vx-27 | 2 | single | 階段判斷 | sdlc,devops-testing
+Q Which activity belongs to systems design rather than requirements analysis?
+Z 哪項活動屬於系統設計，而非需求分析？
+- Interviewing users about their problems | 訪談使用者問題 | 用於蒐集需求。
+- Listing the reports users need | 列出使用者需要的報表 | 說明需求。
++ Specifying database tables and system interfaces | 定義資料表與系統介面 | 說明如何建構解決方案。
+- Confirming business rules with staff | 與員工確認商業規則 | 屬需求確認。
+F 若是撰寫程式建立資料表，則進入實作。
+T 只要看到「規格」就選需求。
+K Need 是分析，structure 是設計。
+# vx-28 | 3 | single | 缺陷成本 | sdlc,project-mgmt
+Q 為何在需求階段發現遺漏，通常比上線後才修正便宜？
+- 上線後不會有任何使用者 || 不合理。
++ 後續設計、程式、測試與資料可能都要重做 || 缺陷越晚發現，牽動越多成果。
+- 需求階段永遠不需要成本 || 需求工作仍需投入。
+- 上線後無法修改任何程式 || 可以修改，但代價通常較高。
+F 若採小批次交付與自動測試，後期修正成本可降低但不會消失。
+T 只計算改一行程式的時間。
+K 越晚發現，返工範圍越大。
+# vx-29 | 2 | single | 規劃與領導 | polc,katz-mintzberg
+Q 主管已訂好專案目標與分工，現在與疲累的成員討論困難並鼓勵他們。此刻主要執行哪項功能？
+- 規劃 || 目標已完成。
+- 組織 || 分工已完成。
++ 領導 || 溝通、激勵與影響成員。
+- 控制 || 沒有衡量成果與修正偏差。
+F 若主管比較實際進度與計畫並調整資源，則是控制。
+T 看到「主管」就覺得四項都對，未抓住此刻行動。
+K 激勵與溝通＝leading。
+# vx-30 | 2 | single | 官僚特徵 | classical-theory,org-structure | 115-7
+Q Which feature is most specific to Weber's ideal bureaucracy?
+Z 哪項特徵最能指向 Weber 的理想官僚組織？
+- Reporting to two managers | 向兩位主管報告 | 屬矩陣組織。
++ Impersonal rules and selection based on technical competence | 非人情化規則與依專業能力任用 | Weber 強調理性法定制度。
+- No formal records | 沒有正式紀錄 | 官僚組織重視文件。
+- Decisions based on family ties | 依親屬關係決策 | 與非人情化相反。
+F 若題目只列層級與指揮統一，則 hierarchical 也可能是選項，需看教材。
+T 把官僚只理解成效率差。
+K Weber：規則、層級、專業、非人情化。
+# vx-31 | 3 | case | 古典理論應用 | classical-theory,behavioral-systems
+Q 工廠精確規定每個動作後，產量短期提升，但員工離職增加。較完整的解釋是？
+- 證明所有標準化都無效 || 產量確實提升。
++ 科學管理提高工作效率，但忽略社會與心理需求 || 結合古典與行為觀點。
+- 證明員工只需要更高溫的環境 || 沒有依據。
+- 工廠沒有使用任何管理理論 || 已應用標準化工作方法。
+F 若讓員工參與改善並重新設計工作，可能兼顧效率與滿意。
+T 將理論對立成全對或全錯。
+K Taylor 補效率，行為觀點補人的需求。
+# vx-32 | 2 | single | 行政原則 | classical-theory,org-structure
+Q Fayol 的「指揮統一」原則，最直接會被下列何者挑戰？
+- 功能式組織 || 員工通常向單一功能主管報告。
++ 矩陣式組織 || 員工可能同時向兩位主管報告。
+- 簡單組織 || 通常只有一位主要主管。
+- 有書面規則的組織 || 規則不必然產生雙重主管。
+F 若矩陣明定單一正式主管，另一人只協調，衝突可較小。
+T 指揮統一與方向統一混淆。
+K 一人一主管＝unity of command。
+# vx-33 | 3 | case | 結構選擇 | org-structure,digital-work
+Q 小型服飾公司只保留品牌與設計，製造、物流與客服都由外部夥伴完成，並以數位平台協調。最符合？
+- 功能式結構 || 活動並非都由內部專業部門執行。
+- 事業部結構 || 沒有依產品或地區設置事業部。
++ 網路型（虛擬）組織 || 核心公司協調外部專業夥伴。
+- 高度垂直整合 || 方向相反。
+F 若公司把製造與物流都收回內部，則提高垂直整合。
+T 看到遠端合作就選虛擬團隊；題目談的是組織結構。
+K 核心留內、活動外部協作＝network。
+# vx-34 | 4 | case | 理論綜合 | classical-theory,org-structure,behavioral-systems
+Q 災難應變團隊面對快速變化，卻要求每項行動經過六層核准。最合理的調整是？
+- 完全取消所有責任與紀錄 || 失去協調與追責。
++ 授權現場在明確界線內決策，事後記錄與檢討 || 以權變方式降低層級延遲，同時保留控制。
+- 再增加兩層核准 || 使反應更慢。
+- 所有決策只由最資深者記憶 || 增加單點風險。
+F 若處理穩定且高度重複的作業，正式化與標準流程可能更有效。
+T 認為官僚或彈性其中一種永遠最好。
+K 環境越不確定，越需要在界線內授權。
+# vx-35 | 3 | case | 層次應用 | dikw,km-seci
+Q 藥師長年發現某兩種藥同時開立時病人較易頭暈，並把判斷原則寫成院內指引。寫成指引後，組織得到的主要是？
+- 未處理的原始資料 || 已有判斷規則，不是原始紀錄。
++ 可重用的外顯知識 || 經驗被整理成可分享的行動規則，也是 SECI 的外化。
+- 更快的處理器 || 屬硬體。
+- 只有單次交易 || 沒有描述交易。
+F 若藥師只記錄某人今天頭暈，則仍偏資料或資訊。
+T 將文件一律視為資料，不看內容能否指導行動。
+K 能說明如何判斷與行動，就到知識層次。
+# vx-36 | 3 | case | 策略轉化 | swot,rbv-vrio,strategic-alignment
+Q 醫療新創有優秀演算法（S），但不懂法規（W）；市場需求正上升（O）。哪個行動最符合「用機會改善劣勢」？
+- 隱藏法規問題並快速上市 || 增加合規風險。
++ 與熟悉法規的醫療夥伴合作，共同進入市場 || 利用市場機會取得互補能力。
+- 停止所有研發 || 放棄優勢與機會。
+- 只重複宣傳演算法準確率 || 沒有改善法規能力。
+F 若以演算法優勢直接搶占機會，則屬 SO 策略。
+T 停在列四格，沒有轉成行動。
+K WO 策略＝借外部機會補內部缺口。
+# vx-37 | 3 | single | 轉型判斷 | digital-transformation,soa-microservices
+Q Which case is the clearest example of digital transformation?
+Z 哪個案例最清楚屬於數位轉型？
+- Replacing office monitors | 更換辦公室螢幕 | 只更新設備。
+- Turning a printed form into a PDF | 將紙本變成 PDF | 屬資料形式數位化。
++ An equipment seller redesigning itself around usage-based services and data | 設備商改以使用量服務與資料重塑自身 | 價值主張、收入與組織能力都改變。
+- Moving one server to another room | 將伺服器換房間 | 沒有商業改變。
+F 若只以 API 串接既有系統、商業模式不變，較適合稱為流程或架構改善。
+T 採用新技術就稱轉型。
+K 看顧客價值與商業模式有沒有改變。
+# vx-38 | 3 | case | 架構選擇 | client-server,soa-microservices
+Q 三人團隊要做校內活動報名網站，流量小且功能單純。最合理的起點是？
+- 立即拆成五十個微服務 || 協調與監控負擔過高。
++ 採簡單分層架構，保留清楚模組界線 || 複雜度符合規模，也方便日後拆分。
+- 不設資料備份 || 增加資料遺失風險。
+- 每個功能都購買一間資料中心 || 成本不合理。
+F 若日後某功能流量遠高於其他功能，可將它獨立出來擴充。
+T 用大型平台的架構解小問題。
+K 架構複雜度要由需求證明。
+# vx-39 | 3 | case | 虛實整合 | cps-industry4,edge-fog
+Q 工廠數位分身依即時震動模擬設備壽命，系統再自動降低馬達轉速。哪一部分最能說明「虛實回饋」？
+- 工廠有一個公開網站 || 沒有控制實體設備。
+- 員工閱讀去年的紙本報告 || 沒有即時連動。
++ 分析結果改變實際馬達的運轉 || 虛擬分析回到實體控制。
+- 感測器漆成藍色 || 與回饋無關。
+F 若分析只顯示在儀表板、完全不改變操作，閉環程度較低。
+T 將 3D 模型本身等同數位分身。
+K 即時資料＋模型＋回饋實體。
+# vx-40 | 2 | multiple | 電商分類 | ec-types,business-model
+Q 下列配對哪些正確？（複選）
++ 製造商向零件商線上採購：B2B || 買賣雙方都是企業。
++ 民眾在政府網站申請文件：G2C || 政府提供服務給公民。
+- 個人在平台向個人買二手鞋：B2C || 應為 C2C。
+- 公司向個人購買設計：B2B || 個人提供給企業，應為 C2B。
+F 若賣二手鞋的是平台自營商品，則可能是 B2C。
+T 把平台所有人當成交易方。
+K 先辨識實際賣方與買方。
+# vx-41 | 2 | single | 組織功能 | polc,org-structure
+Q 新產品目標已定，主管接著決定由誰負責、向誰報告、各有多少預算。主要是哪項管理功能？
+- 規劃 || 目標與方向已完成。
++ 組織 || 安排任務、權責與資源。
+- 領導 || 焦點不是激勵或溝通。
+- 控制 || 尚未衡量成果。
+F 若主管之後檢查預算差異並修正，則是控制。
+T 看到預算就誤選控制；本題是在分配。
+K 分工、授權、配資源＝organizing。
+# vx-42 | 3 | single | 需求理論 | content-motivation,leadership
+Q According to McClelland, which employee is most likely to seek moderately difficult goals and personal responsibility for results?
+Z 依 McClelland，哪類員工最可能尋求中等難度目標並承擔成果責任？
+- high need for affiliation | 高親和需求 | 重視人際關係與接納。
++ high need for achievement | 高成就需求 | 偏好有挑戰且能由自己掌握的目標。
+- low physiological need | 低生理需求 | 屬 Maslow 的語彙。
+- high need for power only | 只有高權力需求 | 較重視影響他人。
+F 若員工主要在意團隊相處與被接納，則是親和需求。
+T 將成就需求和權力需求視為相同。
+K 中等挑戰＋個人責任＋回饋＝achievement。
+# vx-43 | 3 | case | 決策偏誤 | decision-making,project-mgmt
+Q 醫院資訊專案已花 3,000 萬元，證據顯示目標無法達成，主管仍說「都花這麼多了，不能停」。最合適的分析是？
+- 繼續，因為已花的錢決定未來價值 || 沉沒成本不應決定未來選擇。
++ 比較繼續與停止的未來成本和效益，避免承諾升高 || 決策應看尚可改變的部分。
+- 隱藏證據以維持士氣 || 破壞治理。
+- 只要增加使用者就必然成功 || 沒有證據。
+F 若新證據顯示再投入少量經費即可獲得更大效益，繼續仍可能合理。
+T 把停止專案視為浪費過去投資。
+K 沉沒成本不看，未來淨效益才看。
+# vx-44 | 3 | case | 醫療管理整合 | health-context,polc,decision-making
+Q 急診壅塞。主管打算直接買 AI 分流系統。第一步最合理的是？
+- 先公布 AI 已解決壅塞 || 尚未診斷也未驗證。
++ 量測病人流動，確認瓶頸是在分流、檢驗或病床 || 先界定問題，再選解決方案。
+- 取消所有人工判斷 || 醫療風險高。
+- 以採購金額衡量成功 || 投入不是成果。
+F 若瓶頸確實是分流一致性，才評估 AI 輔助並設定安全指標。
+T 看到 AI 解法就忽略流程診斷。
+K 先找瓶頸，再買技術。
+# vx-45 | 2 | truefalse | 觀念判斷 | rbv-vrio,dynamic-barriers
+Q 判斷正誤：依 VRIO，只要資源有價值，公司就一定擁有持續競爭優勢。
+- 正確 || 還要稀少、難模仿，且組織能有效利用。
++ 錯誤 || 只有價值時通常最多達到競爭均勢。
+F 若四項條件都符合，較可能形成持續優勢，但仍受環境改變影響。
+T 將「必要」誤作「充分」。
+K V 只是第一關。

@@ -1,0 +1,48 @@
+# 卷別來源。status: verified＝已逐頁讀圖轉錄；missing＝尚未取得原卷
+programs:
+  ccu-mis: {school: 國立中正大學, program: 資訊管理學系碩士班甲組, subject: 管理資訊系統（MIS）, url: "https://mis.ccu.edu.tw/p/412-1120-3339.php?Lang=zh-tw", note: 核心題庫；不是醫資所正式管理學試題}
+  ccu-med: {school: 國立中正大學, program: 醫療資訊管理研究所, subject: 管理學, url: "https://mis.ccu.edu.tw/p/412-1120-3340.php?Lang=zh-tw", note: 第一目標考科；原卷尚未收錄}
+  nsysu-mis: {school: 國立中山大學, program: 資訊管理學系碩士班甲組, subject: 資訊管理（MIS）, url: "https://www3.nsysu.edu.tw/exam/master/mana/infom/", note: 第二目標；原卷尚未收錄}
+papers:
+  - {id: ccu-mis-111, program: ccu-mis, year: 111, file: 111 年度考古題.pdf, pdfPages: 5, misPages: 2–5, offset: 1, total: 100, items: 24, mc: 54, sha: 8fdcfd0c, status: verified}
+  - {id: ccu-mis-112, program: ccu-mis, year: 112, file: 112 年度考古題.pdf, pdfPages: 14, misPages: "7", offset: 6, total: 100, items: 12, mc: 0, sha: 602023e2, status: verified}
+  - {id: ccu-mis-113, program: ccu-mis, year: 113, file: 113 年度考古題.pdf, pdfPages: 16, misPages: "11", offset: 10, total: 100, items: 8, mc: 0, sha: 422faa85, status: verified}
+  - {id: ccu-mis-114, program: ccu-mis, year: 114, file: 114 年度考古題.pdf, pdfPages: 11, misPages: 5–8, offset: 4, total: 100, items: 24, mc: 60, sha: e88a5cc7, status: verified}
+  - {id: ccu-mis-115, program: ccu-mis, year: 115, file: 115 年度考古題.pdf, pdfPages: 14, misPages: 8–12, offset: 7, total: 100, items: 24, mc: 60, sha: 4370b119, status: verified}
+  - {id: ccu-med-111, program: ccu-med, year: 111, status: missing}
+  - {id: ccu-med-112, program: ccu-med, year: 112, status: missing}
+  - {id: ccu-med-113, program: ccu-med, year: 113, status: missing}
+  - {id: ccu-med-114, program: ccu-med, year: 114, status: missing}
+  - {id: ccu-med-115, program: ccu-med, year: 115, status: missing}
+  - {id: nsysu-mis-111, program: nsysu-mis, year: 111, status: missing, url: "https://www3.nsysu.edu.tw/exam/master/mana/infom/infom_111.pdf"}
+  - {id: nsysu-mis-112, program: nsysu-mis, year: 112, status: missing, url: "https://www3.nsysu.edu.tw/exam/master/mana/infom/infom_112.pdf"}
+  - {id: nsysu-mis-113, program: nsysu-mis, year: 113, status: missing, url: "https://www3.nsysu.edu.tw/exam/master/mana/infom/infom_113.pdf"}
+  - {id: nsysu-mis-114, program: nsysu-mis, year: 114, status: missing, url: "https://www3.nsysu.edu.tw/exam/master/mana/infom/infom_114.pdf"}
+  - {id: nsysu-mis-115, program: nsysu-mis, year: 115, status: missing, url: "https://www3.nsysu.edu.tw/exam/master/mana/infom/infom_115.pdf"}
+topics:
+  strategy: 資訊策略、組織與治理
+  ai: AI、資料分析、BI
+  security: 資訊安全與風險管理
+  infra: IT 基礎設施、雲端
+  ec: 電子商務、數位商業模式
+  sd: 系統開發與委外
+  es: ERP／CRM／SCM／流程
+  emerging: 其他新興科技
+  mgmt: 傳統管理學
+# 使用者先前人工歸類的基線，用來和逐題加總核對
+baseline: {strategy: 105, ai: 100, security: 91, infra: 69, ec: 46, sd: 40, es: 33, emerging: 16}
+# 使用者先前分析的中山分布；原卷未收錄，無法逐題核對
+nsysuRef:
+  - {t: IT 架構、雲端與新興科技, p: 148}
+  - {t: 電商、平台與行銷, p: 123}
+  - {t: AI 與商業智慧, p: 87}
+  - {t: 策略、組織與變革, p: 58}
+  - {t: 企業系統, p: 39}
+  - {t: 資安與隱私, p: 35}
+  - {t: 系統開發, p: 10}
+references:
+  - {t: NIST SP 800-145 雲端運算定義, v: 2011 年 9 月, u: "https://csrc.nist.gov/pubs/sp/800/145/final"}
+  - {t: NIST Cybersecurity Framework 2.0, v: 2024 年 2 月, u: "https://www.nist.gov/cyberframework"}
+  - {t: ISO/IEC 27001 資訊安全管理系統, v: 2022 年版, u: "https://www.iso.org/standard/27001"}
+  - {t: Scrum Guide, v: 2020 年 11 月, u: "https://scrumguides.org/"}
+  - {t: 一般 MIS 與管理學教科書共通概念, v: 重新撰寫；未逐頁引用, u: ""}

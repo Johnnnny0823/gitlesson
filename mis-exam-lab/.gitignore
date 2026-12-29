@@ -1,0 +1,10 @@
+node_modules
+dist
+src/data/*.json
+test-results
+playwright-report
+# 原卷與含原文的題庫只留在本機（本 repo 為公開）
+sources/**/*.pdf
+sources/**/*.png
+content/private/*
+!content/private/.gitkeep

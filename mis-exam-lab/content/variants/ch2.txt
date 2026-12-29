@@ -1,0 +1,242 @@
+# v2-01 | 1 | single | 架構辨識 | client-server
+Q In a three-tier architecture, where are business rules normally processed?
+Z 在三層式架構中，商業規則通常在哪一層處理？
+- Presentation tier | 展示層 | 負責使用者介面。
++ Application tier | 應用層 | 執行商業邏輯，連接介面與資料。
+- Data tier | 資料層 | 負責儲存與存取資料。
+- Physical cable tier | 實體線路層 | 不是三層式架構的一層。
+F 若問訂單資料長期存放處，答案為資料層。
+T 把伺服器數量當成邏輯層數。
+K 介面、邏輯、資料三分工。
+# v2-02 | 2 | single | 比較辨識 | soa-microservices,client-server
+Q 電商把付款、庫存、推薦拆成可獨立部署的小服務。下列何者是此作法的主要代價？
+- 完全無法獨立擴充 || 微服務的優點正是可獨立擴充。
+- 每次都必須重新部署全部功能 || 這較像單體式架構。
++ 服務間通訊與監控更複雜 || 分散後需處理網路、版本與故障追蹤。
+- 不能使用 API || 微服務通常依賴 API 溝通。
+F 小團隊且功能簡單時，單體式可能更合適。
+T 把微服務當成永遠較好的架構。
+K 微服務用複雜度換取獨立性。
+# v2-03 | 2 | single | 技術比較 | virtualization
+Q Compared with a virtual machine, a container typically:
+Z 與虛擬機相比，容器通常：
+- includes a full guest operating system | 包含完整的客體作業系統 | 這是虛擬機的特徵。
++ shares the host OS kernel | 共享主機作業系統核心 | 因此較輕且啟動較快。
+- is unable to run applications | 無法執行應用程式 | 容器就是用來封裝並執行應用。
+- always provides stronger isolation | 必定提供更強隔離 | VM 通常有較強的隔離邊界。
+F 若需要在同一主機執行不同作業系統，VM 較適合。
+T 把容器當成縮小版的完整電腦。
+K VM 有 guest OS，container 共享 kernel。
+# v2-04 | 1 | truefalse | 觀念判斷 | virtualization,cloud-computing
+Q 判斷正誤：企業只要在自有主機安裝虛擬化軟體，就必然具備雲端運算的全部特徵。
+- 正確 || 還需隨需自助、廣泛網路存取、資源池、快速彈性與計量。
++ 錯誤 || 虛擬化是常見基礎，但不等於雲端。
+F 若再建立自助入口、計量與自動擴縮，就可能形成私有雲。
+T 把底層技術等同服務模式。
+K Virtualization 是手段，cloud 是服務模式。
+# v2-05 | 2 | single | 特徵配對 | cloud-computing
+Q A team creates its own test database at midnight without calling the provider. Which essential cloud characteristic is shown?
+Z 團隊半夜自行建立測試資料庫，不必聯絡供應商。這展現哪項雲端特徵？
++ On-demand self-service | 隨需自助 | 使用者不需人工協助就能取得資源。
+- Measured service | 可計量服務 | 指監測與計費使用量。
+- Broad network access | 廣泛網路存取 | 指可透過網路由不同裝置使用。
+- Resource pooling | 資源池 | 指供應商以共享資源服務多個客戶。
+F 若重點是「按每小時用量收費」，選可計量服務。
+T 五項特徵常一起出現，要抓題幹動作。
+K 自己開通＝self-service。
+# v2-06 | 2 | single | 雲端責任 | cloud-service-models
+Q 在 PaaS 中，下列何者通常由客戶負責？
+- 更換故障硬碟 || 實體設備由供應商負責。
+- 修補底層作業系統 || PaaS 通常由供應商管理作業系統。
++ 自己撰寫的應用程式與資料權限 || 客戶仍控制應用程式與資料使用。
+- 管理機房門禁 || 實體安全由供應商負責。
+F 若改為 IaaS，客體作業系統的修補通常也由客戶負責。
+T 以為用了雲端就不必負責安全。
+K PaaS 管到平台，程式與資料仍是你的。
+# v2-07 | 3 | case | 模式選擇 | cloud-service-models,cloud-economics
+Q 五人公司需要電子郵件與文件協作，沒有開發或維運人員，也沒有特殊流程。最合適的是？
+- 租用 IaaS 並自行安裝 || 需要管理作業系統與軟體。
+- 使用 PaaS 自行開發郵件系統 || 為標準功能重新開發，成本過高。
++ 直接訂用 SaaS || 標準功能可立即使用，維運由供應商處理。
+- 自建私有資料中心 || 規模與需求不符。
+F 若公司要開發自己的產品，但不想管理作業系統，可考慮 PaaS。
+T 控制越多不代表越適合。
+K 標準需求且無維運人力→SaaS。
+# v2-08 | 2 | single | 部署比較 | cloud-deployment
+Q Which statement about private clouds is correct?
+Z 下列關於私有雲的敘述何者正確？
+- They must be located inside the company building. | 必須位於公司建物內。 | 也可由第三方在外部代管。
++ They are used by a single organization. | 供單一組織使用。 | 專屬使用是定義重點。
+- They are always cheaper than public clouds. | 永遠比公有雲便宜。 | 私有雲常需較高投資。
+- They cannot use virtualization. | 不能使用虛擬化。 | 私有雲常使用虛擬化。
+F 若由有共同需求的多個組織共享，則是社群雲。
+T 把「私有」理解成「在公司裡」。
+K 看誰使用，不看放在哪。
+# v2-09 | 3 | case | 部署決策 | cloud-deployment,cloud-economics,privacy
+Q 某醫院病歷須留在受控環境，但掛號網站在流感季流量暴增。哪個方案最合適？
+- 將全部系統停在流感季前的容量 || 無法處理尖峰。
++ 病歷放私有環境，掛號前端用公有雲擴充，並控管兩者介面 || 混合雲同時回應控制與彈性。
+- 完全不使用網路 || 無法提供線上掛號。
+- 將病歷公開以提高效能 || 違反機密性與隱私。
+F 若法規與合約允許，且公有雲控制足夠，也可評估全公有雲。
+T 認為敏感資料一定不能上任何公有雲；應看法規與控制。
+K 混合雲用在需求不同但需連接的工作。
+# v2-10 | 3 | single | 計算判斷 | cloud-economics
+Q On-premises costs NT$600,000 upfront plus NT$10,000 per month. Cloud costs NT$30,000 per month. Ignoring other costs, after how many months are cumulative costs equal?
+Z 自建需先付 60 萬元，加上每月 1 萬元；雲端每月 3 萬元。不計其他成本，幾個月後累計成本相同？
+- 20 | 20 個月 | 60÷3＝20，漏算自建每月成本。
++ 30 | 30 個月 | 60＋1x＝3x，故 x＝30。
+- 40 | 40 個月 | 此時雲端 120 萬、自建 100 萬。
+- 60 | 60 個月 | 此時雲端 180 萬、自建 120 萬。
+F 若使用期限只有 12 個月，僅看這些成本時雲端較低。
+T 忘記自建也有每月營運成本。
+K 先列等式，再考慮未量化因素。
+# v2-11 | 2 | single | 運算位置選擇 | edge-fog
+Q Why would a factory process camera images at the edge instead of sending everything to a distant cloud?
+Z 工廠為何在邊緣端處理攝影機影像，而不是全送到遠端雲端？
+- To guarantee that no device ever fails | 保證裝置永不故障 | 邊緣設備仍會故障。
++ To reduce latency and network traffic | 降低延遲與網路流量 | 就近處理並只上傳必要結果。
+- To avoid all security management | 避免所有安全管理 | 邊緣節點反而需要管理。
+- To make long-term storage unlimited | 使長期儲存無限 | 邊緣端容量通常有限。
+F 若要分析五年全廠歷史資料，雲端更合適。
+T 把 edge 和 cloud 當成只能二選一。
+K 即時、頻寬、離線需求→edge。
+# v2-12 | 2 | single | IoT 層次 | iot
+Q 冷鏈車的溫度探頭把環境狀態轉成數值，這屬於 IoT 的哪一層功能？
++ 感知層 || 感測並蒐集實體環境資料。
+- 網路層 || 負責傳輸資料。
+- 平台層 || 負責裝置與資料管理。
+- 應用層 || 將資料用於警示與決策。
+F 若系統顯示警報並安排改道，則是應用層。
+T 把所有功能都稱作感測。
+K 感知、傳輸、管理、應用依序判斷。
+# v2-13 | 4 | case | 安全綜合 | iot,network-security,risk-management
+Q 醫院新增 300 台連網輸液設備，其中部分無法立即更新。最合理的優先組合是？
+- 讓設備與訪客 Wi-Fi 共用網路 || 增加暴露範圍。
+- 隱藏設備型號，不再盤點 || 不知道資產就無法管理風險。
++ 盤點設備、隔離網段、限制連線並安排更新 || 先降低暴露，再處理弱點。
+- 關閉所有警示以減少干擾 || 會失去偵測能力。
+F 若弱點已被利用且影響病人安全，應依應變程序停用或替換設備。
+T 認為不能更新就沒有其他控制。
+K 無法立即修補時，用補償控制降低風險。
+# v2-14 | 2 | single | 概念分辨 | cps-industry4,iot
+Q Which feature best distinguishes a cyber-physical system from a simple sensor network?
+Z 下列哪項特徵最能區分虛實整合系統與單純感測網路？
+- It stores data. | 會儲存資料。 | 感測網路也能儲存資料。
+- It uses electricity. | 使用電力。 | 兩者都可能使用。
++ Computation feeds decisions back to control physical processes. | 運算結果回饋並控制實體流程。 | CPS 強調感測、運算、控制的閉環。
+- It has a website. | 有網站。 | 不是區分特徵。
+F 若系統只收集溫度供人查看，較接近 IoT 監測。
+T 看到感測器就選 CPS。
+K CPS 重點是回饋控制。
+# v2-15 | 2 | multiple | 敘述判斷 | blockchain
+Q 下列關於區塊鏈的敘述，哪些正確？（複選）
++ 區塊以雜湊連結，使未被察覺的竄改變得困難 || 更動舊區塊會影響後續雜湊。
+- 上鏈前輸入錯誤的資料會自動變正確 || 區塊鏈無法保證外部資料的真實性。
++ 許可制區塊鏈可以限制參與者 || 企業聯盟常使用許可制。
+- 所有區塊鏈都必須使用工作量證明 || 還有其他共識機制。
+F 若把「困難」改成「絕對不可能」，第一項就過度絕對。
+T 將不可竄改誤解成內容必然真實。
+K 防竄改不等於保證輸入正確。
+# v2-16 | 3 | case | 適用判斷 | blockchain,ios-integration
+Q 一家公司內部只有單一部門使用庫存表，彼此信任，需要高速修改。是否應使用區塊鏈？
+- 應該，因為所有資料都該上鏈 || 忽略成本與需求。
++ 通常不需要，一般資料庫較合適 || 沒有多方互不信任，且需要高速修改。
+- 應該，因為區塊鏈一定比較便宜 || 區塊鏈常增加協調與運算成本。
+- 不可能，因為公司不能使用加密 || 公司當然能使用加密。
+F 若有多家互不完全信任的企業需共同維護紀錄，才較值得評估。
+T 因技術新穎就選用。
+K 先問是否需要多方共享信任。
+# v2-17 | 1 | single | 技術辨識 | xr-identity
+Q 技師戴上眼鏡後，可在真實引擎上看到虛擬箭頭，且箭頭會跟著零件位置互動。最合適的名稱是？
+- 完全虛擬實境 || 使用者仍看到真實引擎。
++ 混合實境 || 虛擬物件與真實空間對應並互動。
+- 純 2D 影片教學 || 沒有空間互動。
+- 雙因素驗證 || 屬身分驗證，與視覺技術無關。
+F 若只在手機畫面疊加簡單標籤，較常稱為 AR。
+T 只看有沒有眼鏡就判斷 VR。
+K 看真實世界是否保留、虛實是否互動。
+# v2-18 | 2 | single | 成本回收 | it-infrastructure,it-governance
+Q Headquarters charges each department based on the storage it actually used. Which funding method is this?
+Z 總部依各部門實際使用的儲存量收費。這是哪種 IT 成本方式？
++ Chargeback | 按用量計費 | 使用者依實際使用付費。
+- Allocation | 分攤 | 依人數、營收等基礎分配，不必反映用量。
+- Corporate budget | 公司預算 | 由總部集中負擔。
+- Outsourcing | 委外 | 說明由誰提供服務，不是成本分配。
+F 若每部門按員工人數平均負擔，選 Allocation。
+T 把所有內部分配都稱 chargeback。
+K 實際用量＝chargeback。
+# v2-19 | 2 | single | 架構與基礎設施 | it-infrastructure,strategic-alignment
+Q 哪一項最能區分 IT 架構與 IT 基礎設施？
+- 架構只包含硬體，基礎設施只包含人 || 兩者都不是如此區分。
++ 架構是依策略設計的藍圖，基礎設施是實際的共享技術與服務 || 設計與落地的差異。
+- 兩者完全相同 || 考題常要求區分。
+- 架構永遠不需更新 || 策略與技術改變時應調整。
+F 若問已部署的網路、伺服器與支援服務，選基礎設施。
+T 中文都像「架子」而混淆。
+K Architecture 是圖；infrastructure 是建成的能力。
+# v2-20 | 2 | single | 綠色運算 | it-infrastructure,virtualization
+Q Which action most directly supports green computing in a data center?
+Z 下列哪項行動最直接支持資料中心的綠色運算？
+- Keep idle servers powered on | 讓閒置伺服器持續開機 | 增加無效耗電。
++ Consolidate workloads and retire unused servers | 整併工作並淘汰閒置伺服器 | 減少設備與冷卻耗電。
+- Print all system logs | 列印所有系統紀錄 | 增加資源使用。
+- Buy the largest cooling unit regardless of load | 不看負載就買最大冷氣 | 可能造成浪費。
+F 若整併後缺乏備援，環境效益會以可用性風險為代價。
+T 把綠色只理解成購買新設備。
+K 減少耗用比更換標籤重要。
+# v2-21 | 3 | case | 彈性擴充 | cloud-computing,it-infrastructure
+Q 售票網站在開賣時自動增加伺服器，賣完後自動減少。設計者若忘記設定上限，最直接的管理風險是？
+- 完全無法承受尖峰 || 自動擴充正是為了承受尖峰。
++ 費用可能快速超出預算 || 彈性加上按量付費，需設定警示與上限。
+- 資料一定會自動公開 || 擴充不必然公開資料。
+- 網站必須改用磁帶 || 與情境無關。
+F 若設定上限太低，風險會改成尖峰時服務不足。
+T 只談彈性的好處，忽略成本治理。
+K 彈性要與容量上限、費用警示一起設計。
+# v2-22 | 2 | truefalse | 觀念判斷 | edge-fog,cloud-computing
+Q 判斷正誤：採用邊緣運算後，就不再需要雲端。
+- 正確 || 長期儲存、跨場域分析與模型訓練仍常使用雲端。
++ 錯誤 || 邊緣與雲端通常分工合作。
+F 若設備完全離線且只做本地控制，特定系統可以不連雲端。
+T 絕對化「取代」。
+K 邊緣做即時，雲端做集中。
+# v2-23 | 3 | short | 簡答比較 | cloud-service-models,cloud-computing
+Q 比較 IaaS、PaaS、SaaS，並各舉一種適合的使用者。
+P 6
+B 一句總述控制權；三者逐一說明；配使用者
+R 2｜IaaS 提供運算、儲存、網路，客戶管理作業系統以上｜虛擬機/儲存/作業系統
+R 2｜PaaS 提供開發執行環境，客戶管理程式與資料｜開發平台/程式
+R 2｜SaaS 提供完整應用，客戶使用並管理帳號資料｜應用程式/使用者
+S IaaS 給維運人員租用虛擬機，PaaS 給開發者部署程式，SaaS 給一般使用者直接使用應用；客戶控制權依序降低。
+L 三者的差異在供應商提供到哪一層。IaaS 提供虛擬機、儲存與網路，客戶仍管理作業系統、程式和資料，適合需要高控制的維運團隊。PaaS 再提供作業系統、執行環境與資料庫，開發者只需管理程式與資料，適合快速開發新產品。SaaS 提供完整應用，使用者以瀏覽器使用並管理帳號與資料設定，適合郵件或協作等標準需求。控制越高，維運責任也越大。
+# v2-24 | 5 | essay | 真題延伸申論 | cloud-economics,cloud-deployment,cloud-service-models,risk-management | 111-E1a
+Q 一家區域銀行打算把資訊系統移上雲端。請提出工作負載分類、部署建議、主要風險與兩項成效指標。（20 分）
+P 20
+B 不要一次全搬；分類核心與非核心；部署模式；共同責任與風險；指標與退出
+R 5｜依機敏性、波動與相依性分類｜機密/波動/核心/相依
+R 5｜合理部署及服務模式｜混合/私有/saas/paas
+R 5｜安全、法規、鎖定等風險與對策｜加密/合規/共同責任/退出
+R 3｜兩項可衡量指標｜可用率/成本/部署時間
+R 2｜分階段或結論｜試點/階段/結論
+S 將系統依機敏、波動與相依性分類；協作先用 SaaS、行銷用公有雲、核心帳務留私有雲，以加密、共同責任與退出計畫控管，並以可用率和總成本衡量。
+L 銀行不應以「全部上雲」為目標，而應先分類工作負載。第一類是電子郵件與協作，標準化且低差異，可採 SaaS。第二類是行銷活動與開發測試，流量波動、需快速建立環境，可用公有雲的 PaaS。第三類是核心帳務，高度機敏且與舊系統相依，先留在私有環境，再評估現代化。整體形成混合雲。風險包括設定錯誤、個資位置、供應商中斷與鎖定。銀行應建立共同責任表，採多因素驗證、加密、集中紀錄，並在合約中訂定稽核、通報、資料返還與退出測試。導入先選非核心系統試行，確認控制有效後再擴大。成效以服務可用率、部署新環境所需時間及三年總擁有成本衡量，不能只看月租。結論是，雲端價值來自工作負載與治理的適配，而非搬遷數量。
+# v2-25 | 4 | short | 情境簡答 | edge-fog,iot,cps-industry4
+Q 請為智慧工廠設計「邊緣與雲端」分工，並說明一項資安風險與對策。
+P 8
+B 即時判斷在邊緣；歷史分析在雲端；資料流；風險與對策
+R 3｜邊緣處理低延遲控制或異常｜即時/延遲/停機
+R 3｜雲端做跨廠歷史分析或訓練｜歷史/訓練/跨廠
+R 2｜指出風險並對應控制｜更新/驗證/分段/加密
+S 邊緣即時判斷震動異常並停機，雲端匯總各廠資料訓練模型；設備弱驗證可用唯一憑證、網路分段與更新控管。
+L 產線感測器每秒產生震動資料，邊緣閘道立即判斷是否超過安全範圍，必要時停機，避免因網路延遲造成損害。閘道只把摘要與異常片段送到雲端；雲端匯總各廠歷史，訓練預測性維護模型，再將核准版本送回邊緣。風險是閘道若使用預設帳號，攻擊者可能改變控制流程；應採設備憑證、最小權限、簽署更新與獨立網段，並保留人工停機方式。
+# v2-26 | 4 | short | 技術評估 | blockchain,xr-identity,it-infrastructure
+Q 主管想因「競爭者都在用」而導入一項新興技術。請提出四個評估問題，並以區塊鏈或 XR 舉例。
+P 8
+B 先問業務問題；替代方案；資料與整合；風險成本；試點指標
+R 2｜問題與價值是否明確｜問題/價值/需求
+R 2｜是否有更簡單的替代方案｜替代/資料庫/影片
+R 2｜成本、整合、技能或風險｜成本/整合/技能/安全
+R 2｜以具體例子和試點指標說明｜試點/指標/例如
+S 先問解決什麼問題、有無簡單方案、能否整合負擔，以及如何以試點證明。例如 XR 維修訓練應與影片比較完成時間與錯誤率。
+L 第一，技術要解決什麼可衡量的問題？第二，現有方法能否更便宜地達成？第三，資料、設備與人員能否整合？第四，風險與退出方式為何？以 XR 維修訓練為例，問題是新人錯裝零件；可先與影片教學比較兩組新人的錯誤率和完成時間。若 XR 沒有明顯改善，就不應因競爭者使用而擴大。若採區塊鏈，也應先確認是否真有多個互不完全信任的參與者共同寫入。
