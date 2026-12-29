@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { claude } from '../lib/cloud'
 import { linkify } from '../lib/search'
 import { useDrawer } from './drawer-context'
 
@@ -45,8 +46,9 @@ export function useCopy(): [string, (text: string, done?: string) => void] {
   }
   return [msg, copy]
 }
+/** 私人網頁版不能直接觸發下載，改用平台提供的存檔 */
 export function SaveText({ name, text, label }: { name: string; text: () => string; label: string }) {
   const [msg, copy] = useCopy()
-  const save = () => { const u = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000) }
+  const save = async () => { if (framed) { try { const d = await claude()?.use('downloads'); if (!d) throw new Error('unavailable'); await d.save({ filename: name, data: text() }) } catch (e) { if ((e as { code?: string })?.code !== 'declined') copy(text(), '這裡不能下載，已改為複製到剪貼簿') } return } const u = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000) }
   return <span className="row"><button type="button" className="btn sm" onClick={save}>下載{label}</button><button type="button" className="btn sm" onClick={() => copy(text())}>複製{label}</button>{msg && <span className="toast" role="status">{msg}</span>}</span>
 }

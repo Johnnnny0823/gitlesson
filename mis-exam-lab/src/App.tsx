@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router'
 import { ConceptDrawer } from './components/ConceptDrawer'
 import { DrawerContext } from './components/drawer-context'
+import { useSync } from './lib/cloud'
 import { dueConcepts, lookUp, storageError, useStore } from './lib/store'
 import { Compare } from './pages/Compare'
 import { ConceptPage } from './pages/ConceptPage'
@@ -27,7 +28,7 @@ const ICON: Record<string, string> = { '/': 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', '/l
 export function App() {
   const { pathname } = useLocation()
   const [current, setCurrent] = useState<string | null>(null)
-  const exam = useStore((s) => s.exam), theme = useStore((s) => s.theme)
+  const exam = useStore((s) => s.exam), theme = useStore((s) => s.theme), sync = useSync(), blank = useStore((s) => !s.attempts.length && !Object.keys(s.read).length)
   const due = useStore((s) => dueConcepts(s).length)
   const running = !!exam && !exam.finishedAt
   const main = useRef<HTMLElement>(null), first = useRef(true)
@@ -45,7 +46,9 @@ export function App() {
         {NAV.map((g, i) => <div key={i}>{i > 0 && <div className="sep" />}{g.map(([to, t]) => <NavLink key={to} to={to} end={to === '/'} className="item">{t}{to === '/review' && due > 0 && <span className="tag bad" aria-label={`${due} 項到期`}>{due}</span>}</NavLink>)}</div>)}</nav>}
       {!running && <header className="top"><Link className="brand" to="/"><b>MIS Exam Lab</b><span>資管研究所速成</span></Link><Link className="btn sm" to="/glossary">查名詞</Link></header>}
       <main className="main" ref={main} tabIndex={-1}>
-        {storageError && <p className="note warn" role="alert">這個瀏覽器目前無法儲存進度。關閉頁面前，請先到「計畫與備份」匯出。</p>}
+        {sync === 'loading' && blank && <p className="note" role="status">正在載入雲端進度…</p>}
+        {(sync === 'error' || sync === 'full') && <p className="note warn" role="alert">{sync === 'error' ? '目前連不上雲端存檔。你可以繼續讀，進度先存在這台裝置，連線後會自動補上。' : '雲端存檔沒有成功。請到「更多 → 計畫與備份」下載完整備份。'}</p>}
+        {storageError && sync !== 'ok' && sync !== 'saving' && <p className="note warn" role="alert">這個瀏覽器目前無法儲存進度。關閉頁面前，請先到「計畫與備份」匯出。</p>}
         <Routes>
           <Route path="/" element={<Home />} /><Route path="/map" element={<MapPage />} /><Route path="/learn" element={<Learn />} /><Route path="/learn/:n" element={<Chapter />} /><Route path="/concept/:id" element={<ConceptPage />} />
           <Route path="/papers" element={<Papers />} /><Route path="/practice" element={<PracticeHome />} /><Route path="/practice/run" element={<PracticeRun />} /><Route path="/diagnostic" element={<Diagnostic />} />

@@ -48,16 +48,27 @@ function load(): State {
   return initial()
 }
 let state = load()
+/** 同步用的附註，與進度分開存：at=本機最後變更、e=重設世代 */
+let meta: { at: number; e: number } = (() => { try { const m = JSON.parse(localStorage.getItem(`${KEY}-meta`) ?? 'null'); if (typeof m?.at === 'number' && typeof m?.e === 'number') return m; return { at: localStorage.getItem(KEY) ? 1 : 0, e: 0 } } catch { return { at: 0, e: 0 } } })()
+const changed = new Set<() => void>()
+export const onChange = (f: () => void) => { changed.add(f) }
+export const getSide = () => ({ state, at: meta.at, e: meta.e })
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); localStorage.setItem(`${KEY}-meta`, JSON.stringify(meta)); storageError = false } catch { storageError = true } }
+/** 套用雲端合併結果 */
+export function applySynced(s: { state: State; at: number; e: number }) { state = s.state; meta = { at: s.at, e: s.e }; persist(); emit() }
+/** 整份取代（清除或還原備份）：其他裝置會跟著取代，不會把舊紀錄合併回來 */
+export function replaceAll(fn: (s: State) => State) { meta = { ...meta, e: Date.now() }; setState(fn) }
 const subs = new Set<() => void>()
 const emit = () => subs.forEach((f) => f())
 export const getState = () => state
 export function setState(fn: (s: State) => State) {
   state = fn(state)
-  try { localStorage.setItem(KEY, JSON.stringify(state)); storageError = false } catch { storageError = true }
-  emit()
+  meta = { ...meta, at: Date.now() }
+  persist()
+  emit(); changed.forEach((f) => f())
 }
 export const update = (p: Partial<State>) => setState((s) => ({ ...s, ...p }))
-if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY) { state = load(); emit() } })
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY) { state = load(); meta = { ...meta, at: Date.now() }; emit() } })
 export function useStore<T>(sel: (s: State) => T): T {
   return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => sel(state))
 }

@@ -151,4 +151,11 @@ svg.fig text.sm.hot-t { fill: var(--accent-ink); }
   .list .line:has(.tag.past, .tag.own) { flex-direction: column; align-items: stretch; gap: 6px; }
   .list .line:has(.tag.past, .tag.own) > span { text-align: left !important; }
 }
+.years small { margin-left: 6px; color: var(--muted); }
+/* 手機優先：控制項少占高度，題目早一點出現 */
+@media (max-width: 860px) {
+  .seg { display: flex; flex-wrap: nowrap; } .seg button { flex: 1 1 auto; padding: 7px 8px; line-height: 1.35; font-size: .92rem; }
+  .submit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .submit .btn { padding: 8px 4px; font-size: .92rem; min-height: 50px; }
+  .years { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .years .chip { border-radius: var(--r); padding: 6px 2px; text-align: center; line-height: 1.35; } .years small { display: block; margin: 0; font-size: .78rem; }
+}
 .drawer header .btn { white-space: nowrap; flex: none; }
